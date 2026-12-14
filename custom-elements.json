@@ -36,6 +36,110 @@
 							"description": "Enable exact raw data-category filtering."
 						},
 						{
+							"kind": "field",
+							"name": "searchLabel",
+							"type": { "text": "string | null" },
+							"attribute": "search-label",
+							"reflects": true,
+							"description": "Authored generated search label, null when absent. Null/undefined removes the override; empty strings are preserved. Updates on the next microtask."
+						},
+						{
+							"kind": "field",
+							"name": "searchPlaceholder",
+							"type": { "text": "string | null" },
+							"attribute": "search-placeholder",
+							"reflects": true,
+							"description": "Authored generated search placeholder, null when absent. Null/undefined removes the override; empty strings are preserved. Updates on the next microtask."
+						},
+						{
+							"kind": "field",
+							"name": "categoriesLabel",
+							"type": { "text": "string | null" },
+							"attribute": "categories-label",
+							"reflects": true,
+							"description": "Authored generated category label, null when absent. Null/undefined removes the override; empty strings are preserved. Updates on the next microtask."
+						},
+						{
+							"kind": "field",
+							"name": "categoriesPlaceholder",
+							"type": { "text": "string | null" },
+							"attribute": "categories-placeholder",
+							"reflects": true,
+							"description": "Authored no-filter category option label, null when absent. Null/undefined removes the override; empty strings are preserved. Updates on the next microtask, including authored templates."
+						},
+						{
+							"kind": "field",
+							"name": "resetLabel",
+							"type": { "text": "string | null" },
+							"attribute": "reset-label",
+							"reflects": true,
+							"description": "Authored generated reset button label, null when absent. Null/undefined removes the override; empty strings are preserved. Updates on the next microtask."
+						},
+						{
+							"kind": "field",
+							"name": "outputLabel",
+							"type": { "text": "string | null" },
+							"attribute": "output-label",
+							"reflects": true,
+							"description": "Authored base count template, null when absent. Null/undefined removes the override; empty strings suppress count text. Updates on the next microtask."
+						},
+						{
+							"kind": "field",
+							"name": "outputLabelZero",
+							"type": { "text": "string | null" },
+							"attribute": "output-label-zero",
+							"reflects": true,
+							"description": "Authored zero plural template, null when absent. Null/undefined removes the override and restores base fallback; empty strings suppress count text. Updates on the next microtask."
+						},
+						{
+							"kind": "field",
+							"name": "outputLabelOne",
+							"type": { "text": "string | null" },
+							"attribute": "output-label-one",
+							"reflects": true,
+							"description": "Authored one plural template, null when absent. Null/undefined removes the override and restores base fallback; empty strings suppress count text. Updates on the next microtask."
+						},
+						{
+							"kind": "field",
+							"name": "outputLabelTwo",
+							"type": { "text": "string | null" },
+							"attribute": "output-label-two",
+							"reflects": true,
+							"description": "Authored two plural template, null when absent. Null/undefined removes the override and restores base fallback; empty strings suppress count text. Updates on the next microtask."
+						},
+						{
+							"kind": "field",
+							"name": "outputLabelFew",
+							"type": { "text": "string | null" },
+							"attribute": "output-label-few",
+							"reflects": true,
+							"description": "Authored few plural template, null when absent. Null/undefined removes the override and restores base fallback; empty strings suppress count text. Updates on the next microtask."
+						},
+						{
+							"kind": "field",
+							"name": "outputLabelMany",
+							"type": { "text": "string | null" },
+							"attribute": "output-label-many",
+							"reflects": true,
+							"description": "Authored many plural template, null when absent. Null/undefined removes the override and restores base fallback; empty strings suppress count text. Updates on the next microtask."
+						},
+						{
+							"kind": "field",
+							"name": "outputLabelOther",
+							"type": { "text": "string | null" },
+							"attribute": "output-label-other",
+							"reflects": true,
+							"description": "Authored other plural template, null when absent. Null/undefined removes the override and restores base fallback; empty strings suppress count text. Updates on the next microtask."
+						},
+						{
+							"kind": "field",
+							"name": "announce",
+							"type": { "text": "string | null" },
+							"attribute": "announce",
+							"reflects": true,
+							"description": "Authored announcement setting, null when absent (effective default polite). Null/undefined removes the attribute. Updates and validates on the next microtask; strings other than polite/off, including empty strings, report invalid-announce."
+						},
+						{
 							"kind": "method",
 							"name": "refresh",
 							"description": "Validate configuration, refresh cached list text and category options, and apply filters. Returns false on reported errors.",
@@ -54,14 +158,14 @@
 							"type": {
 								"text": "CustomEvent<ListFilterChangeDetail>"
 							},
-							"description": "Bubbles and is composed. Detail: reason (init, refresh, search, category, reset), search, category, shown, total. Counts exclude authored hidden items. Reset includes synchronization after an uncanceled native reset of a control's owning form, using the browser-restored default values."
+							"description": "Dispatched on the host after filtering and output updates, including initialization, configuration changes, and equivalent recomputations. Bubbles: true; composed: true; cancelable: false. Detail is a fresh object: reason ('init' | 'refresh' | 'search' | 'category' | 'reset'), search (string), category (string), shown (number), total (number). Counts exclude authored hidden items. Typing announcements may follow after 300ms. Reset includes synchronization after an uncanceled native reset of a control's owning form, using the browser-restored default values."
 						},
 						{
 							"name": "list-filter:error",
 							"type": {
 								"text": "CustomEvent<ListFilterErrorDetail>"
 							},
-							"description": "Bubbles and is composed. Detail: code and message. Also logs to console.error and restores component-owned list visibility."
+							"description": "Dispatched on the host after failed validation or an unavailable command cleans up enhancement. Bubbles: true; composed: true; cancelable: false. Detail: code (ListFilterErrorDetail['code']) and message (string, developer diagnostic). Also logs to console.error and restores component-owned list visibility. Fix configuration and refresh, or change an observed attribute to schedule a retry."
 						}
 					],
 					"attributes": [
@@ -90,20 +194,24 @@
 						},
 						{
 							"name": "search-label",
+							"fieldName": "searchLabel",
 							"default": "\"By search term\"",
 							"description": "Generated search label."
 						},
 						{
 							"name": "search-placeholder",
+							"fieldName": "searchPlaceholder",
 							"description": "Optional generated search placeholder."
 						},
 						{
 							"name": "categories-label",
+							"fieldName": "categoriesLabel",
 							"default": "\"By category\"",
 							"description": "Generated select label."
 						},
 						{
 							"name": "categories-placeholder",
+							"fieldName": "categoriesPlaceholder",
 							"default": "\"All\"",
 							"description": "Selectable no-category-filter option label."
 						},
@@ -113,40 +221,49 @@
 						},
 						{
 							"name": "reset-label",
+							"fieldName": "resetLabel",
 							"default": "\"Reset filters\"",
 							"description": "Generated reset button label."
 						},
 						{
 							"name": "output-label",
+							"fieldName": "outputLabel",
 							"default": "\"{count} items\"",
 							"description": "Base count template; built-in singular is {count} item when no base override is supplied."
 						},
 						{
 							"name": "output-label-zero",
+							"fieldName": "outputLabelZero",
 							"description": "zero plural template containing {count}; falls back to output-label."
 						},
 						{
 							"name": "output-label-one",
+							"fieldName": "outputLabelOne",
 							"description": "one plural template containing {count}; falls back to output-label."
 						},
 						{
 							"name": "output-label-two",
+							"fieldName": "outputLabelTwo",
 							"description": "two plural template containing {count}; falls back to output-label."
 						},
 						{
 							"name": "output-label-few",
+							"fieldName": "outputLabelFew",
 							"description": "few plural template containing {count}; falls back to output-label."
 						},
 						{
 							"name": "output-label-many",
+							"fieldName": "outputLabelMany",
 							"description": "many plural template containing {count}; falls back to output-label."
 						},
 						{
 							"name": "output-label-other",
+							"fieldName": "outputLabelOther",
 							"description": "other plural template containing {count}; falls back to output-label."
 						},
 						{
 							"name": "announce",
+							"fieldName": "announce",
 							"default": "\"polite\"",
 							"description": "polite or off. Uses a separate status region and delays typing announcements by 300ms."
 						},

@@ -11,6 +11,29 @@ filter.htmlFor = null;
 filter.htmlFor = undefined;
 filter.search = true;
 filter.categories = false;
+for (const property of [
+	'searchLabel',
+	'searchPlaceholder',
+	'categoriesLabel',
+	'categoriesPlaceholder',
+	'resetLabel',
+	'outputLabel',
+	'outputLabelZero',
+	'outputLabelOne',
+	'outputLabelTwo',
+	'outputLabelFew',
+	'outputLabelMany',
+	'outputLabelOther',
+	'announce',
+] as const) {
+	const override: string | null = filter[property];
+	filter[property] = 'Texto';
+	filter[property] = null;
+	filter[property] = undefined;
+	void override;
+}
+// @ts-expect-error Localized strings do not accept numeric values.
+filter.searchLabel = 42;
 const refreshed: boolean = filter.refresh();
 const reset: boolean = filter.reset();
 const registered: boolean = defineListFilter();

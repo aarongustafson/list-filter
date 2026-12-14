@@ -37,6 +37,177 @@ afterEach(() => {
 });
 
 describe('list-filter', () => {
+	it.each([
+		['searchLabel', 'search-label', 'label', 'Buscar'],
+		['searchPlaceholder', 'search-placeholder', 'input', 'Té'],
+		[
+			'categoriesLabel',
+			'categories-label',
+			'label[for$="-categories"]',
+			'Tipo',
+		],
+		['categoriesPlaceholder', 'categories-placeholder', 'option', 'Todas'],
+		['resetLabel', 'reset-label', 'button', 'Restablecer'],
+	])(
+		'reflects %s and reapplies translated configuration without clearing filters',
+		async (property, attribute, selector, text) => {
+			const element = await mount();
+			expect(element[property]).toBeNull();
+			search(element, 'cake');
+			element[property] = text;
+			expect(element.getAttribute(attribute)).toBe(text);
+			await tick();
+			const node = element.querySelector(selector);
+			expect(
+				property === 'searchPlaceholder'
+					? node.placeholder
+					: node.textContent,
+			).toBe(text);
+			expect(element.querySelector('input').value).toBe('cake');
+			expect(element.querySelector('output').textContent).toBe('1 item');
+			element.setAttribute(attribute, '<b>$&</b>');
+			expect(element[property]).toBe('<b>$&</b>');
+			await tick();
+			expect(element.querySelector('b')).toBeNull();
+			element[property] = '';
+			await tick();
+			expect(element.getAttribute(attribute)).toBe('');
+			for (const value of [null, undefined]) {
+				element[property] = text;
+				element[property] = value;
+				expect(element.hasAttribute(attribute)).toBe(false);
+				expect(element[property]).toBeNull();
+				await tick();
+			}
+		},
+	);
+
+	it.each([
+		['outputLabel', 'output-label', 'en', 3],
+		['outputLabelZero', 'output-label-zero', 'ar', 0],
+		['outputLabelOne', 'output-label-one', 'en', 1],
+		['outputLabelTwo', 'output-label-two', 'ar', 2],
+		['outputLabelFew', 'output-label-few', 'pl', 3],
+		['outputLabelMany', 'output-label-many', 'pl', 0],
+		['outputLabelOther', 'output-label-other', 'en', 3],
+	])(
+		'reflects %s using the existing plural selection and literal count templates',
+		async (property, attribute, language, count) => {
+			const element = await mount(
+				'ul',
+				'li',
+				`search categories lang="${language}"`,
+			);
+			expect(element[property]).toBeNull();
+			if (count < 2) search(element, count === 0 ? 'absent' : 'cake');
+			if (count === 2) {
+				const select = element.querySelector('select');
+				select.value = 'drink';
+				select.dispatchEvent(new Event('change'));
+			}
+			const template = '<b>$& {count}: {count} coincidencias</b>';
+			element[property] = template;
+			expect(element.getAttribute(attribute)).toBe(template);
+			await tick();
+			expect(element.querySelector('output').textContent).toBe(
+				`<b>$& ${count}: ${count} coincidencias</b>`,
+			);
+			expect(
+				element.querySelector('[data-list-filter-ref="status"]')
+					.textContent,
+			).toBe(element.querySelector('output').textContent);
+			expect(element.querySelector('b')).toBeNull();
+			element.setAttribute(attribute, '{count} resultados');
+			expect(element[property]).toBe('{count} resultados');
+			await tick();
+			expect(element.querySelector('output').textContent).toBe(
+				`${count} resultados`,
+			);
+			element[property] = '';
+			await tick();
+			expect(element.querySelector('output').textContent).toBe('');
+			for (const value of [null, undefined]) {
+				element[property] = template;
+				element[property] = value;
+				expect(element[property]).toBeNull();
+				expect(element.hasAttribute(attribute)).toBe(false);
+				await tick();
+				expect(element.querySelector('output').textContent).toBe(
+					`${count} ${count === 1 ? 'item' : 'items'}`,
+				);
+			}
+		},
+	);
+
+	it('reflects announce without changing its validation, fallback, or update timing', async () => {
+		vi.spyOn(console, 'error').mockImplementation(() => {});
+		const element = await mount();
+		expect(element.announce).toBeNull();
+		element.announce = 'off';
+		expect(element.getAttribute('announce')).toBe('off');
+		await tick();
+		search(element, 'cake');
+		expect(
+			element
+				.querySelector('[data-list-filter-ref="status"]')
+				.getAttribute('aria-live'),
+		).toBe('off');
+		const errors = vi.fn();
+		element.addEventListener('list-filter:error', errors);
+		for (const value of ['', 'unsupported']) {
+			element.announce = value;
+			expect(element.getAttribute('announce')).toBe(value);
+			await tick();
+			expect(errors.mock.lastCall[0].detail.code).toBe(
+				'invalid-announce',
+			);
+			expect(element.querySelector('input')).toBeNull();
+			expect(document.querySelector('#items li').hidden).toBe(false);
+		}
+		for (const value of [null, undefined]) {
+			element.announce = 'off';
+			element.announce = value;
+			expect(element.announce).toBeNull();
+			expect(element.hasAttribute('announce')).toBe(false);
+			await tick();
+			expect(
+				element
+					.querySelector('[data-list-filter-ref="status"]')
+					.getAttribute('aria-live'),
+			).toBe('polite');
+		}
+		element.setAttribute('announce', 'off');
+		expect(element.announce).toBe('off');
+		await tick();
+		expect(
+			element
+				.querySelector('[data-list-filter-ref="status"]')
+				.getAttribute('aria-live'),
+		).toBe('off');
+	});
+
+	it('replays localized properties assigned before definition on a connected element', async () => {
+		const element = document.createElement('translated-filter');
+		element.htmlFor = 'items';
+		element.search = true;
+		element.categories = false;
+		element.searchLabel = 'Buscar';
+		element.resetLabel = 'Restablecer';
+		document.body.innerHTML = '<ul id="items"><li>Té</li></ul>';
+		document.body.append(element);
+		customElements.define(
+			'translated-filter',
+			class extends ListFilterElement {},
+		);
+		await tick();
+		expect(element.getAttribute('search-label')).toBe('Buscar');
+		expect(element.querySelector('button').textContent).toBe('Restablecer');
+		expect(Object.hasOwn(element, 'searchLabel')).toBe(false);
+		element.searchLabel = 'Palabras';
+		await tick();
+		expect(element.querySelector('label').textContent).toBe('Palabras');
+	});
+
 	it('refreshes category option order after list reordering while preserving the selection', async () => {
 		const element = await mount();
 		const select = element.querySelector('select');
@@ -385,6 +556,21 @@ describe('list-filter', () => {
 		expect(component.attributes.map(({ name }) => name).sort()).toEqual(
 			[...ListFilterElement.observedAttributes].sort(),
 		);
+		for (const member of component.members.filter(
+			({ kind }) => kind === 'field',
+		)) {
+			const descriptor = Object.getOwnPropertyDescriptor(
+				ListFilterElement.prototype,
+				member.name,
+			);
+			expect(descriptor?.get, member.name).toBeTypeOf('function');
+			expect(descriptor?.set, member.name).toBeTypeOf('function');
+			expect(
+				component.attributes.find(
+					({ name }) => name === member.attribute,
+				)?.fieldName,
+			).toBe(member.name);
+		}
 		const [pack] = JSON.parse(
 			execFileSync('npm', ['pack', '--dry-run', '--json'], {
 				encoding: 'utf8',
