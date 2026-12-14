@@ -59,6 +59,7 @@ export class ListFilterElement extends HTMLElement {
 					this._apply('reset');
 			}, 0);
 		};
+		this._upgradeProperties();
 	}
 
 	_usesForm(form) {
@@ -95,14 +96,165 @@ export class ListFilterElement extends HTMLElement {
 		this.toggleAttribute('categories', Boolean(value));
 	}
 
-	connectedCallback() {
-		for (const property of ['htmlFor', 'search', 'categories']) {
+	/** Authored search label, or null to use the generated default. */
+	get searchLabel() {
+		return this.getAttribute('search-label');
+	}
+
+	set searchLabel(value) {
+		if (value == null) this.removeAttribute('search-label');
+		else this.setAttribute('search-label', value);
+	}
+
+	/** Authored search placeholder, or null when absent. */
+	get searchPlaceholder() {
+		return this.getAttribute('search-placeholder');
+	}
+
+	set searchPlaceholder(value) {
+		if (value == null) this.removeAttribute('search-placeholder');
+		else this.setAttribute('search-placeholder', value);
+	}
+
+	/** Authored category label, or null to use the generated default. */
+	get categoriesLabel() {
+		return this.getAttribute('categories-label');
+	}
+
+	set categoriesLabel(value) {
+		if (value == null) this.removeAttribute('categories-label');
+		else this.setAttribute('categories-label', value);
+	}
+
+	/** Authored no-filter option label, or null to use the default. */
+	get categoriesPlaceholder() {
+		return this.getAttribute('categories-placeholder');
+	}
+
+	set categoriesPlaceholder(value) {
+		if (value == null) this.removeAttribute('categories-placeholder');
+		else this.setAttribute('categories-placeholder', value);
+	}
+
+	/** Authored reset label, or null to use the generated default. */
+	get resetLabel() {
+		return this.getAttribute('reset-label');
+	}
+
+	set resetLabel(value) {
+		if (value == null) this.removeAttribute('reset-label');
+		else this.setAttribute('reset-label', value);
+	}
+
+	/** Authored base count template, or null to use the defaults. */
+	get outputLabel() {
+		return this.getAttribute('output-label');
+	}
+
+	set outputLabel(value) {
+		if (value == null) this.removeAttribute('output-label');
+		else this.setAttribute('output-label', value);
+	}
+
+	/** Authored zero plural template, or null to use the base fallback. */
+	get outputLabelZero() {
+		return this.getAttribute('output-label-zero');
+	}
+
+	set outputLabelZero(value) {
+		if (value == null) this.removeAttribute('output-label-zero');
+		else this.setAttribute('output-label-zero', value);
+	}
+
+	/** Authored one plural template, or null to use the base fallback. */
+	get outputLabelOne() {
+		return this.getAttribute('output-label-one');
+	}
+
+	set outputLabelOne(value) {
+		if (value == null) this.removeAttribute('output-label-one');
+		else this.setAttribute('output-label-one', value);
+	}
+
+	/** Authored two plural template, or null to use the base fallback. */
+	get outputLabelTwo() {
+		return this.getAttribute('output-label-two');
+	}
+
+	set outputLabelTwo(value) {
+		if (value == null) this.removeAttribute('output-label-two');
+		else this.setAttribute('output-label-two', value);
+	}
+
+	/** Authored few plural template, or null to use the base fallback. */
+	get outputLabelFew() {
+		return this.getAttribute('output-label-few');
+	}
+
+	set outputLabelFew(value) {
+		if (value == null) this.removeAttribute('output-label-few');
+		else this.setAttribute('output-label-few', value);
+	}
+
+	/** Authored many plural template, or null to use the base fallback. */
+	get outputLabelMany() {
+		return this.getAttribute('output-label-many');
+	}
+
+	set outputLabelMany(value) {
+		if (value == null) this.removeAttribute('output-label-many');
+		else this.setAttribute('output-label-many', value);
+	}
+
+	/** Authored other plural template, or null to use the base fallback. */
+	get outputLabelOther() {
+		return this.getAttribute('output-label-other');
+	}
+
+	set outputLabelOther(value) {
+		if (value == null) this.removeAttribute('output-label-other');
+		else this.setAttribute('output-label-other', value);
+	}
+
+	/** Authored announcement setting, or null for polite; validated on refresh. */
+	get announce() {
+		return this.getAttribute('announce');
+	}
+
+	set announce(value) {
+		if (value == null) this.removeAttribute('announce');
+		else this.setAttribute('announce', value);
+	}
+
+	_upgradeProperties() {
+		for (const property of [
+			'htmlFor',
+			'search',
+			'categories',
+			'searchLabel',
+			'searchPlaceholder',
+			'categoriesLabel',
+			'categoriesPlaceholder',
+			'resetLabel',
+			'outputLabel',
+			'outputLabelZero',
+			'outputLabelOne',
+			'outputLabelTwo',
+			'outputLabelFew',
+			'outputLabelMany',
+			'outputLabelOther',
+			'announce',
+		]) {
 			if (Object.hasOwn(this, property)) {
 				const value = this[property];
 				delete this[property];
 				this[property] = value;
 			}
 		}
+	}
+
+	connectedCallback() {
+		this._upgradeProperties();
 		this._schedule();
 	}
 

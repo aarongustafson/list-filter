@@ -98,6 +98,37 @@ Labels configure generated controls. A template supplies its own legend,
 control labels, search placeholder, and reset text; category option labels and
 count messages still use the component attributes.
 
+The following string properties reflect their matching attributes:
+
+| Attribute                | Property                |
+| ------------------------ | ----------------------- |
+| `search-label`           | `searchLabel`           |
+| `search-placeholder`     | `searchPlaceholder`     |
+| `categories-label`       | `categoriesLabel`       |
+| `categories-placeholder` | `categoriesPlaceholder` |
+| `reset-label`            | `resetLabel`            |
+| `output-label`           | `outputLabel`           |
+| `output-label-zero`      | `outputLabelZero`       |
+| `output-label-one`       | `outputLabelOne`        |
+| `output-label-two`       | `outputLabelTwo`        |
+| `output-label-few`       | `outputLabelFew`        |
+| `output-label-many`      | `outputLabelMany`       |
+| `output-label-other`     | `outputLabelOther`      |
+| `announce`               | `announce`              |
+
+These getters return the authored string, or `null` when the attribute is
+absent—not the generated default. Assign a string to set an override, or
+`null` or `undefined` to remove it and restore the default. Empty strings remain
+empty; supply meaningful labels for controls. Attribute changes and property
+assignments share the same update path: changes are coalesced into a refresh
+on the next microtask while connected. As with other configuration changes,
+controls are rebuilt with their current search text, category, and focus
+preserved where possible. Template-authored text is not overwritten.
+For count templates, removal restores the existing plural/base/default fallback;
+an empty string suppresses that count message. `announce` accepts `polite` or
+`off`; other strings, including an empty string, report `invalid-announce` on
+refresh rather than being normalized.
+
 ### Count labels and translation
 
 The output initializes with the number currently shown and updates immediately.
@@ -130,6 +161,12 @@ strings for a translated interface:
 
 Use `output-label-other` for an explicit `other` override. Invalid language tags
 or category-map JSON report errors instead of silently choosing another API.
+`lang` selects plural rules; it does not translate labels or format the count
+with locale-specific digits or grouping. Counts use plain decimal strings.
+All labels and count templates are inserted as text, not HTML. Only the literal
+`{count}` token is replaced, and it may appear more than once or be omitted.
+Other text is preserved literally. Changing the host’s `lang` schedules a
+refresh; call `refresh()` after changing an ancestor’s language.
 
 ## Authored templates
 
@@ -172,7 +209,15 @@ for authored control names remains the author's responsibility.
 
 `htmlFor` reflects `for`; assigning `null` or `undefined` removes it.
 `search` and `categories` are boolean presence properties. These properties
-also work when assigned before definition. Other options use attributes.
+and the string properties above also work when assigned before definition,
+whether the element connects before or after registration.
+Explicitly upgrading a detached element with `customElements.upgrade()` replays
+those properties immediately; it does not generate controls or emit updates
+until connection.
+Other options use attributes. `title` and `lang` retain their native
+`HTMLElement` properties; no component accessor overrides them. Query and
+category values remain on the native controls, and counts are available in
+event detail. There are no additional read-only state properties.
 
 - `refresh(): boolean` validates configuration, rescans current list text and
   categories, updates category options to the list's current first-occurrence
@@ -190,7 +235,8 @@ also work when assigned before definition. Other options use attributes.
   `reset()` or `refresh()`, that update takes precedence; setup does not restore
   older values or emit an additional stale update.
 
-`list-filter:change` bubbles and is composed. Each update emits fresh detail:
+`list-filter:change` dispatches on the host after filtering and visible output
+updates. It bubbles, is composed, and is not cancelable. Each update emits fresh detail:
 
 ```js
 document
@@ -206,8 +252,13 @@ document
 `reason` is `init`, `refresh`, `search`, `category`, or `reset`. Counts exclude
 authored hidden items. Register initialization listeners before connecting or
 registering the element.
+Equivalent recomputations, explicit `refresh()` or `reset()` calls, and
+configuration updates also emit; this is an update notification, not only a
+value-change notification. Delayed search announcements may follow the event.
+Configuration setters do not manufacture native `input` or `change` events.
 
-`list-filter:error` also bubbles and is composed, with `{ code, message }`.
+`list-filter:error` dispatches on the host after enhancement cleanup. It also
+bubbles, is composed, and is not cancelable, with `{ code, message }`.
 Codes cover invalid list references, list ownership, unsupported search modes,
 announcement settings, JSON maps, language tags, templates, and calls made
 before the component is ready. Errors log to `console.error`, remove enhancement
@@ -215,6 +266,8 @@ controls, and restore component-owned list visibility. No visible message is
 inserted for a missing reference. Applications can use the event for recovery;
 fix configuration and call `refresh()`.
 Attribute changes schedule a retry automatically.
+Error messages are developer diagnostics, not translated UI. Use `code` to
+choose an authored recovery message when your application needs one.
 
 ## Accessibility, styling, and lifecycle
 
@@ -264,6 +317,16 @@ profiled in the application's browsers before adoption. Unchanged visibility
 does not trigger another hidden-attribute write.
 
 ## Demos and development
+
+Browser CI uses the official Playwright image rather than downloading browser
+engines and system packages on each run. Keep its version in
+`.github/workflows/ci.yml` aligned with the locked Playwright packages;
+`test/browser-ci.test.js` checks that match and the suite/job timeout ordering.
+CI uses one worker with a 10-minute suite limit inside a 20-minute job.
+Failed tests retain traces in `test-results/`, uploaded as
+`browser-failure-evidence` for seven days. Inspect a downloaded trace with
+`npx playwright show-trace path/to/trace.zip`. Traces can include page and
+network data, so review their contents before sharing.
 
 - [Local examples](demo/index.html): search, category mapping, translated
   definitions, authored templates, and invalid-reference recovery.

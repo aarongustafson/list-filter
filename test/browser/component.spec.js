@@ -5,6 +5,130 @@ import {
 	expectNativeFocus,
 } from './demo-fixture.js';
 
+test('replays detached pre-upgrade properties without rendering or emitting until connection', async ({
+	page,
+}) => {
+	await serveDemo(page, {
+		transformHtml: () =>
+			'<!doctype html><ul id="items"><li>Apple</li></ul>',
+	});
+	await page.goto('http://code-demo.test/demo/index.html');
+	const result = await page.evaluate(async () => {
+		const element = document.createElement('list-filter');
+		const configuration = {
+			htmlFor: ['for', 'items'],
+			search: ['search', true],
+			categories: ['categories', false],
+			searchLabel: ['search-label', 'Buscar'],
+			searchPlaceholder: ['search-placeholder', 'Fruta'],
+			categoriesLabel: ['categories-label', 'Tipo'],
+			categoriesPlaceholder: ['categories-placeholder', 'Todas'],
+			resetLabel: ['reset-label', 'Restablecer'],
+			outputLabel: ['output-label', '{count} resultados'],
+			outputLabelZero: ['output-label-zero', '{count} resultados'],
+			outputLabelOne: ['output-label-one', '{count} resultado'],
+			outputLabelTwo: ['output-label-two', '{count} resultados'],
+			outputLabelFew: ['output-label-few', '{count} resultados'],
+			outputLabelMany: ['output-label-many', '{count} resultados'],
+			outputLabelOther: ['output-label-other', '{count} resultados'],
+			announce: ['announce', 'off'],
+		};
+		for (const [property, [, value]] of Object.entries(configuration))
+			element[property] = value;
+		const events = [];
+		for (const name of ['list-filter:change', 'list-filter:error'])
+			element.addEventListener(name, () => events.push(name));
+		await import(new URL('../define.js', location.href).href);
+		customElements.upgrade(element);
+		const replayed = Object.entries(configuration).map(
+			([property, [attribute, value]]) => ({
+				property,
+				shadowed: Object.hasOwn(element, property),
+				value: element[property],
+				attribute: element.getAttribute(attribute),
+				expected: value,
+			}),
+		);
+		element.searchLabel = 'Palabras';
+		element.htmlFor = 'replacement';
+		const detachedAttributes = [
+			element.getAttribute('search-label'),
+			element.getAttribute('for'),
+		];
+		element.htmlFor = 'items';
+		await Promise.resolve();
+		const beforeConnection = {
+			children: element.children.length,
+			events: [...events],
+		};
+		document.body.append(element);
+		return { replayed, detachedAttributes, beforeConnection };
+	});
+	for (const entry of result.replayed) {
+		expect(entry.shadowed, entry.property).toBe(false);
+		expect(entry.value, entry.property).toBe(entry.expected);
+		expect(entry.attribute, entry.property).toBe(
+			typeof entry.expected === 'boolean'
+				? entry.expected
+					? ''
+					: null
+				: entry.expected,
+		);
+	}
+	expect(result.detachedAttributes).toEqual(['Palabras', 'replacement']);
+	expect(result.beforeConnection).toEqual({ children: 0, events: [] });
+	await expect(
+		page.getByRole('searchbox', { name: 'Palabras' }),
+	).toBeVisible();
+	await expect(page.locator('list-filter output')).toHaveText('1 resultado');
+});
+
+test('upgrades translated properties and preserves native focus through live label changes', async ({
+	page,
+}) => {
+	await serveDemo(page, {
+		transformHtml: () =>
+			'<!doctype html><list-filter for="items" search categories></list-filter><ul id="items"><li data-category="fruit">Apple</li><li data-category="fruit">Pear</li></ul>',
+	});
+	await page.goto('http://code-demo.test/demo/index.html');
+	const filter = page.locator('list-filter');
+	await filter.evaluate((element) => {
+		element.searchLabel = 'Buscar';
+		element.searchPlaceholder = 'Fruta';
+		element.categoriesLabel = 'Tipo';
+		element.categoriesPlaceholder = 'Todas';
+		element.resetLabel = 'Restablecer';
+	});
+	await page.evaluate(async () => {
+		await import(new URL('../define.js', location.href).href);
+	});
+	const input = filter.getByRole('searchbox', { name: 'Buscar' });
+	await expect(input).toHaveAttribute('placeholder', 'Fruta');
+	await expect(filter.getByRole('combobox', { name: 'Tipo' })).toBeVisible();
+	await expect(filter.getByRole('option', { name: 'Todas' })).toHaveAttribute(
+		'value',
+		'',
+	);
+	await expect(
+		filter.getByRole('button', { name: 'Restablecer' }),
+	).toBeVisible();
+	await input.fill('Pear');
+	await filter.evaluate((element) => {
+		element.searchLabel = 'Palabras';
+		element.resetLabel = 'Borrar';
+	});
+	const renamed = filter.getByRole('searchbox', { name: 'Palabras' });
+	await expect(renamed).toBeFocused();
+	await expect(renamed).toHaveValue('Pear');
+	await expect(filter.locator('output')).toHaveText('1 item');
+	await filter.evaluate((element) => {
+		element.resetLabel = null;
+	});
+	await filter.getByRole('button', { name: 'Reset filters' }).click();
+	await expect(renamed).toHaveValue('');
+	await expect(filter.locator('output')).toHaveText('2 items');
+});
+
 for (const action of ['method', 'button']) {
 	test(`synchronizes filters after a native form reset via ${action}`, async ({
 		page,
