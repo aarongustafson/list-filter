@@ -135,10 +135,12 @@ The output initializes with the number currently shown and updates immediately.
 `{count}` is replaced in `output-label` and any plural overrides. Without custom
 labels, the singular English default is "1 item".
 
-Plural selection follows `Intl.PluralRules` with the inherited language:
-`zero`, `one`, `two`, `few`, `many`, or `other`. Language lookup crosses authored
-shadow hosts, and the nearest `lang` wins. An empty `lang` uses the component’s
-English fallback. Missing variants fall back to
+Plural selection follows `Intl.PluralRules` with the effective language:
+`zero`, `one`, `two`, `few`, `many`, or `other`. Language lookup starts at the
+component host and follows ancestors, crossing shadow hosts; the nearest `lang`
+wins. An empty `lang`, or no `lang` anywhere in that lookup, uses the component’s
+English (`en`) fallback. An empty `lang` stops lookup rather than continuing to
+an ancestor’s language. Missing variants fall back to
 `output-label`, then the built-in labels. Override all generated English
 strings for a translated interface:
 
@@ -159,14 +161,20 @@ strings for a translated interface:
 ></list-filter>
 ```
 
-Use `output-label-other` for an explicit `other` override. Invalid language tags
-or category-map JSON report errors instead of silently choosing another API.
-`lang` selects plural rules; it does not translate labels or format the count
+Use `output-label-other` for an explicit `other` override. Malformed language tags
+report an `invalid-language` configuration error; invalid category-map JSON also
+reports an error. `lang` selects an authored `output-label-*` template using
+plural rules; it does not translate labels or format the count
 with locale-specific digits or grouping. Counts use plain decimal strings.
 All labels and count templates are inserted as text, not HTML. Only the literal
 `{count}` token is replaced, and it may appear more than once or be omitted.
-Other text is preserved literally. Changing the host’s `lang` schedules a
-refresh; call `refresh()` after changing an ancestor’s language.
+Other text is preserved literally. While connected, changing the host’s `lang`
+schedules a refresh on the next microtask; call `refresh()` after changing an
+ancestor’s language, including a shadow host’s.
+
+The [Custom Elements Manifest](custom-elements.json) identifies `lang` as a
+native `HTMLElement` attribute through `inheritedFrom`. That metadata records
+the API’s origin, not the DOM language lookup described above.
 
 ## Authored templates
 

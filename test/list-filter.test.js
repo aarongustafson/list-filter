@@ -546,6 +546,26 @@ describe('list-filter', () => {
 		expect(list.querySelector('li').hidden).toBe(false);
 	});
 
+	it('identifies lang as a native string attribute without declaring an own member', async () => {
+		const manifest = JSON.parse(
+			await readFile('custom-elements.json', 'utf8'),
+		);
+		const component = manifest.modules
+			.find(({ path }) => path === 'list-filter.js')
+			.declarations.find(({ name }) => name === 'ListFilterElement');
+		const language = component.attributes.find(
+			({ name }) => name === 'lang',
+		);
+		expect(language).toMatchObject({
+			type: { text: 'string' },
+			inheritedFrom: { name: 'HTMLElement', package: 'global:' },
+		});
+		expect(language).not.toHaveProperty('fieldName');
+		expect(component.members.some(({ name }) => name === 'lang')).toBe(
+			false,
+		);
+	});
+
 	it('bundles the declared API and registration types in the publishable package', async () => {
 		const manifest = JSON.parse(
 			await readFile('custom-elements.json', 'utf8'),

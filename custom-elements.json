@@ -269,7 +269,12 @@
 						},
 						{
 							"name": "lang",
-							"description": "Native inherited language for Intl.PluralRules; refresh after ancestor language changes."
+							"type": { "text": "string" },
+							"inheritedFrom": {
+								"name": "HTMLElement",
+								"package": "global:"
+							},
+							"description": "Native language attribute used by Intl.PluralRules to select an authored output-label-* template, then output-label, then the built-in English count labels; it does not translate strings. Lookup starts at the host and follows ancestors, crossing shadow hosts; the nearest lang wins. An empty lang or no lang uses en. Malformed language tags report invalid-language configuration errors. While connected, host lang changes schedule a refresh on the next microtask; call refresh() after ancestor language changes. inheritedFrom identifies the native API origin, not DOM language inheritance."
 						}
 					],
 					"cssProperties": [
