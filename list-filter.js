@@ -8,6 +8,18 @@ function restoreHidden(node, record) {
 	else node.setAttribute('hidden', record.original);
 }
 
+/**
+ * Light-DOM controls for filtering direct native list children.
+ *
+ * The native lang attribute selects an authored output-label-* template through
+ * Intl.PluralRules, then output-label, then the built-in English count labels;
+ * it does not translate strings. Lookup starts at the host and follows ancestors,
+ * crossing shadow hosts; the nearest lang wins. An empty lang or no lang uses en.
+ * Malformed language tags report invalid-language configuration errors.
+ * While connected, host lang changes schedule a refresh on the next microtask;
+ * call refresh() after ancestor language changes. The manifest's inheritedFrom
+ * identifies the native API origin, not DOM language inheritance.
+ */
 export class ListFilterElement extends HTMLElement {
 	static observedAttributes = [
 		'for',
