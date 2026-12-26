@@ -1,0 +1,14 @@
+{
+	"id": "reference-recovery",
+	"title": "Recover from a missing list reference",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Recovery code", "live": "Recovery example" },
+	"live": {
+		"html": "example.html",
+		"behavior": { "file": "behavior.js", "export": "mount" }
+	},
+	"sources": [{ "file": "example.html", "language": "html" }],
+	"storybook": false
+}

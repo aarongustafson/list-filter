@@ -1,0 +1,16 @@
+{
+	"id": "esm-registration",
+	"title": "Import and register the class",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "esm.sh registration code",
+		"live": "esm.sh registration example"
+	},
+	"live": { "html": "example.html", "context": "inline", "behavior": null },
+	"sources": [
+		{ "file": "registration.html", "language": "html" },
+		{ "file": "example.html", "language": "html" }
+	]
+}

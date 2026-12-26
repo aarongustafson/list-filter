@@ -14,6 +14,15 @@ export default [
 		},
 	},
 	{
+		files: ['scripts/build-examples.js', 'scripts/build-pages.js'],
+		rules: {
+			'import-x/no-extraneous-dependencies': [
+				'error',
+				{ devDependencies: true },
+			],
+		},
+	},
+	{
 		ignores: [
 			'node_modules/**',
 			'coverage/**',

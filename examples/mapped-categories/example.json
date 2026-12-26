@@ -1,0 +1,13 @@
+{
+	"id": "mapped-categories",
+	"title": "Give category keys readable labels",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Mapped category drinks code",
+		"live": "Mapped category drinks example"
+	},
+	"live": { "html": "example.html" },
+	"sources": [{ "file": "example.html", "language": "html" }]
+}

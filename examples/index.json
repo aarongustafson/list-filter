@@ -1,0 +1,63 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/list-filter",
+	"component": {
+		"package": "@aarongustafson/list-filter",
+		"tagName": "list-filter",
+		"registrationExport": "./define.js"
+	},
+	"publicFiles": [
+		"README.md",
+		"LICENSE",
+		"list-filter.js",
+		"define.js",
+		"index.js"
+	],
+	"styles": ["styles.css"],
+	"pages": [
+		{
+			"output": "demo/index.html",
+			"title": "<list-filter> Web Component Demo",
+			"eyebrow": "Web component / Examples",
+			"introduction": "introduction.html",
+			"registration": "register-local.html",
+			"navigation": [
+				{ "href": "./esm.html", "label": "esm.sh example" },
+				{ "href": "./unpkg.html", "label": "unpkg example" }
+			],
+			"sections": [
+				{ "example": "search-list/example.json" },
+				{ "example": "raw-categories/example.json" },
+				{ "example": "mapped-categories/example.json" },
+				{ "example": "combined-filters/example.json" },
+				{ "example": "translated-glossary/example.json" },
+				{ "example": "authored-controls/example.json" },
+				{ "example": "reference-recovery/example.json" }
+			]
+		},
+		{
+			"output": "demo/esm.html",
+			"title": "<list-filter> esm.sh Example",
+			"eyebrow": "Web component / esm.sh",
+			"introduction": "introduction.html",
+			"registration": "esm-registration/registration.html",
+			"navigation": [
+				{ "href": "./index.html", "label": "Main demo" },
+				{ "href": "./unpkg.html", "label": "unpkg example" }
+			],
+			"sections": [{ "example": "esm-registration/example.json" }]
+		},
+		{
+			"output": "demo/unpkg.html",
+			"title": "<list-filter> unpkg Example",
+			"eyebrow": "Web component / unpkg",
+			"introduction": "introduction.html",
+			"registration": "unpkg-registration/registration.html",
+			"navigation": [
+				{ "href": "./index.html", "label": "Main demo" },
+				{ "href": "./esm.html", "label": "esm.sh example" }
+			],
+			"sections": [{ "example": "unpkg-registration/example.json" }]
+		}
+	]
+}

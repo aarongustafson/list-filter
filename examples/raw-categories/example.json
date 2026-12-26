@@ -1,0 +1,13 @@
+{
+	"id": "raw-categories",
+	"title": "Filter by category",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "Category-only drinks code",
+		"live": "Category-only drinks example"
+	},
+	"live": { "html": "example.html" },
+	"sources": [{ "file": "example.html", "language": "html" }]
+}

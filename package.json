@@ -39,6 +39,7 @@
 			"types": "./define.d.ts",
 			"import": "./define.js"
 		},
+		"./examples/catalog.json": "./examples/catalog.json",
 		"./custom-elements.json": "./custom-elements.json"
 	},
 	"files": [
@@ -49,7 +50,10 @@
 		"index.js",
 		"custom-elements.json",
 		"README.md",
-		"LICENSE"
+		"LICENSE",
+		"examples/catalog.json",
+		"examples/assets/",
+		"examples/*/behavior.js"
 	],
 	"engines": {
 		"node": ">=22.0.0"
@@ -68,6 +72,9 @@
 		"format:eslint": "eslint . --fix",
 		"lint:prettier": "prettier \"**/*.{js,mjs,ts,html,css,md,json}\" --check --ignore-path .gitignore",
 		"format:prettier": "prettier \"**/*.{js,mjs,ts,html,css,md,json}\" --write --ignore-path .gitignore",
+		"examples:build": "node scripts/build-examples.js",
+		"examples:check": "node scripts/build-examples.js --check",
+		"pages:build": "npm run examples:check && node scripts/build-pages.js",
 		"version": "node scripts/update-demo-versions.js && git add demo/esm.html",
 		"postversion": "git push --follow-tags",
 		"test:types": "tsc --noEmit --strict --lib ES2022,DOM --module NodeNext --moduleResolution NodeNext test/types.ts && tsc --noEmit --strict --lib ES2022,DOM --module NodeNext --moduleResolution NodeNext test/types-registration.ts"

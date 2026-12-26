@@ -1,0 +1,16 @@
+{
+	"id": "unpkg-registration",
+	"title": "Import and call the registration helper",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": {
+		"code": "unpkg registration code",
+		"live": "unpkg registration example"
+	},
+	"live": { "html": "example.html", "context": "inline", "behavior": null },
+	"sources": [
+		{ "file": "registration.html", "language": "html" },
+		{ "file": "example.html", "language": "html" }
+	]
+}
