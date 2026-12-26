@@ -1,5 +1,10 @@
 # Agent instructions
 
+Edit the authored files in [examples/](examples/) and run
+`npm run examples:build`; do not edit the generated demo pages, stylesheet, or
+catalog directly. Commit the authored files and generated output together.
+Lint runs `examples:check` to detect stale output.
+
 Read [the demo editing guide](demo/README.md) before changing demos or their tests.
 
 - Shared demo assets and tests come from

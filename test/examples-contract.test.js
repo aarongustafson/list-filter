@@ -1,7 +1,129 @@
-import { readFile } from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
+import {
+	cp,
+	mkdtemp,
+	readFile,
+	rm,
+	symlink,
+	writeFile,
+} from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 describe('modular examples', () => {
+	it('identifies the component and its repository on every generated page', async () => {
+		for (const file of ['index.html', 'esm.html', 'unpkg.html']) {
+			const template = document.createElement('template');
+			template.innerHTML = await readFile(`demo/${file}`, 'utf8');
+			expect(template.content.querySelector('h1').textContent).toBe(
+				'<list-filter>',
+			);
+			expect(template.innerHTML).not.toContain('COMPONENT-NAME');
+			expect(
+				template.content.querySelector('nav a').getAttribute('href'),
+			).toBe(
+				'https://github.com/aarongustafson/list-filter/blob/main/README.md',
+			);
+		}
+	});
+
+	it('includes the repair handler and setup in the copied recovery example', async () => {
+		const template = document.createElement('template');
+		template.innerHTML = await readFile('demo/index.html', 'utf8');
+		const snippet = template.content.querySelector(
+			'#reference-recovery pre code',
+		).textContent;
+		expect(snippet).toContain("recovery.htmlFor = 'recovery-list'");
+		expect(snippet).toContain('mount(document);');
+		const catalog = JSON.parse(
+			await readFile('examples/catalog.json', 'utf8'),
+		);
+		expect(
+			catalog.examples
+				.find(({ id }) => id === 'reference-recovery')
+				.sources.map(({ file }) => file),
+		).toContain('behavior.js');
+	});
+
+	it('regenerates and stages versioned authored and compiled examples', async () => {
+		const root = await mkdtemp(join(tmpdir(), 'list-filter-version-'));
+		try {
+			const pkg = JSON.parse(await readFile('package.json', 'utf8'));
+			const index = JSON.parse(
+				await readFile('examples/index.json', 'utf8'),
+			);
+			for (const file of new Set([
+				'examples',
+				'scripts',
+				'demo',
+				'package.json',
+				'.prettierrc',
+				...index.publicFiles,
+			]))
+				await cp(file, join(root, file), { recursive: true });
+			await writeFile(join(root, '.gitignore'), 'node_modules/\n');
+			await symlink(resolve('node_modules'), join(root, 'node_modules'));
+			const git = (...args) =>
+				execFileSync('git', args, { cwd: root, encoding: 'utf8' });
+			git('init', '--quiet');
+			git('add', '.');
+			git(
+				'-c',
+				'user.name=Test',
+				'-c',
+				'user.email=test@example.invalid',
+				'-c',
+				'commit.gpgsign=false',
+				'commit',
+				'--quiet',
+				'-m',
+				'Fixture',
+			);
+			const version = '9.8.7-review.1+fixture';
+			await writeFile(
+				join(root, 'package.json'),
+				JSON.stringify({ ...pkg, version }),
+			);
+			execFileSync(process.execPath, ['--run', 'version'], {
+				cwd: root,
+				stdio: 'pipe',
+			});
+			const registration = await readFile(
+				join(root, 'examples/esm-registration/registration.html'),
+				'utf8',
+			);
+			expect(registration).toContain(`list-filter@${version}/`);
+			const catalog = JSON.parse(
+				await readFile(join(root, 'examples/catalog.json'), 'utf8'),
+			);
+			expect(catalog.component.version).toBe(version);
+			expect(JSON.stringify(catalog)).toContain(
+				`list-filter@${version}/`,
+			);
+			execFileSync(
+				process.execPath,
+				['scripts/build-examples.js', '--check'],
+				{
+					cwd: root,
+					stdio: 'pipe',
+				},
+			);
+			const staged = git('diff', '--cached', '--name-only')
+				.trim()
+				.split('\n');
+			expect(staged).toEqual(
+				expect.arrayContaining([
+					'examples/esm-registration/registration.html',
+					'examples/catalog.json',
+					'demo/esm.html',
+				]),
+			);
+		} finally {
+			await rm(root, { recursive: true, force: true });
+		}
+	}, 15000);
+
 	it('publishes an example catalog and build contract', async () => {
 		const pkg = JSON.parse(await readFile('package.json', 'utf8'));
 		const index = JSON.parse(await readFile('examples/index.json', 'utf8'));

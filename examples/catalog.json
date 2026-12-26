@@ -174,6 +174,12 @@
 					"language": "html",
 					"code": "<list-filter id=\"recovery\" for=\"missing-list\" search></list-filter>\n<ul id=\"recovery-list\">\n  <li>Original content stays available.</li>\n</ul>\n<button id=\"repair\" type=\"button\">Correct the list reference</button>",
 					"marked": "<mark>&lt;list-filter id=&quot;recovery&quot; for=&quot;missing-list&quot; search&gt;&lt;/list-filter&gt;</mark>\n&lt;ul id=&quot;recovery-list&quot;&gt;\n  &lt;li&gt;Original content stays available.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;button id=&quot;repair&quot; type=&quot;button&quot;&gt;Correct the list reference&lt;/button&gt;"
+				},
+				{
+					"file": "behavior.js",
+					"language": "javascript",
+					"code": "export function mount(root) {\n  const recovery = root.querySelector('#recovery');\n  const repair = root.querySelector('#repair');\n  const handleRepair = () => {\n    recovery.htmlFor = 'recovery-list';\n  };\n  repair?.addEventListener('click', handleRepair);\n  return () => repair?.removeEventListener('click', handleRepair);\n}",
+					"marked": "<mark>export function mount(root) {\n  const recovery = root.querySelector('#recovery');\n  const repair = root.querySelector('#repair');\n  const handleRepair = () =&gt; {\n    recovery.htmlFor = 'recovery-list';\n  };\n  repair?.addEventListener('click', handleRepair);\n  return () =&gt; repair?.removeEventListener('click', handleRepair);\n}</mark>"
 				}
 			],
 			"storybook": false,

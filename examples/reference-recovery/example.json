@@ -9,6 +9,9 @@
 		"html": "example.html",
 		"behavior": { "file": "behavior.js", "export": "mount" }
 	},
-	"sources": [{ "file": "example.html", "language": "html" }],
+	"sources": [
+		{ "file": "example.html", "language": "html" },
+		{ "file": "behavior.js", "language": "javascript" }
+	],
 	"storybook": false
 }

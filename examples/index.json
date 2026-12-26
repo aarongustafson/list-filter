@@ -21,6 +21,7 @@
 			"eyebrow": "Web component / Examples",
 			"introduction": "introduction.html",
 			"registration": "register-local.html",
+			"notice": "component-status.html",
 			"navigation": [
 				{ "href": "./esm.html", "label": "esm.sh example" },
 				{ "href": "./unpkg.html", "label": "unpkg example" }
