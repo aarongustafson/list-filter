@@ -1,6 +1,7 @@
 import { execFileSync } from 'node:child_process';
 import {
 	cp,
+	mkdir,
 	mkdtemp,
 	readFile,
 	rm,
@@ -10,8 +11,48 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import { ESLint } from 'eslint';
+import { getFileInfo } from 'prettier';
 
 describe('modular examples', () => {
+	it('excludes staged Pages output from Git and source lint scans', async () => {
+		const root = await mkdtemp(join(tmpdir(), 'list-filter-site-'));
+		try {
+			for (const file of ['.gitignore', 'eslint.config.js'])
+				await cp(file, join(root, file));
+			await writeFile(join(root, 'package.json'), '{"type":"module"}\n');
+			await symlink(resolve('node_modules'), join(root, 'node_modules'));
+			await mkdir(join(root, '_site'));
+			await writeFile(
+				join(root, '_site/index.html'),
+				'<html><body>Built site</body></html>',
+			);
+			await writeFile(
+				join(root, '_site/list-filter.js'),
+				'window.generated = true;\n',
+			);
+			execFileSync('git', ['init', '--quiet'], { cwd: root });
+			const files = ['_site/index.html', '_site/list-filter.js'];
+			const ignored = execFileSync('git', ['check-ignore', '--stdin'], {
+				cwd: root,
+				input: files.join('\n'),
+				encoding: 'utf8',
+			});
+			expect(ignored.trim().split('\n')).toEqual(files);
+			const eslint = new ESLint({ cwd: root });
+			for (const file of files) {
+				expect(
+					await getFileInfo(join(root, file), {
+						ignorePath: join(root, '.gitignore'),
+					}),
+				).toMatchObject({ ignored: true });
+				expect(await eslint.isPathIgnored(join(root, file))).toBe(true);
+			}
+		} finally {
+			await rm(root, { recursive: true, force: true });
+		}
+	});
+
 	it('identifies the component and its repository on every generated page', async () => {
 		for (const file of ['index.html', 'esm.html', 'unpkg.html']) {
 			const template = document.createElement('template');

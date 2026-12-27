@@ -26,6 +26,7 @@ export default [
 		ignores: [
 			'node_modules/**',
 			'coverage/**',
+			'_site/**',
 			'demo/**',
 			'test/types.ts',
 			'test/types-registration.ts',
