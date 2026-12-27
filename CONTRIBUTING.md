@@ -59,6 +59,15 @@ Enhancement suggestions are tracked as GitHub issues. When creating an enhanceme
 Before changing demo files or common demo tests, read [Editing demos](demo/README.md).
 It distinguishes shared starter-owned files from component-local examples.
 
+Edit component examples in [examples/](examples/), then run
+`npm run examples:build`. Commit the authored files and generated demos and
+catalog together. `npm run examples:check` checks for stale output without
+changing files; lint runs it too.
+
+The existing version hook updates the authored esm.sh registration, rebuilds
+the examples and catalog, and stages those files. The postversion hook still
+pushes commits and tags. Run a version bump only as an approved release action.
+
 1. Clone the repository
 2. Install dependencies: `npm install`
 3. Make your changes

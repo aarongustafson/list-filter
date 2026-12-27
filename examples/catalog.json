@@ -1,0 +1,260 @@
+{
+	"schemaVersion": 1,
+	"repository": "aarongustafson/list-filter",
+	"component": {
+		"package": "@aarongustafson/list-filter",
+		"tagName": "list-filter",
+		"registrationExport": "./define.js",
+		"version": "1.1.1"
+	},
+	"styles": ".demo list-filter :is(input[type='search'], select, button[type='button']) {\n\tbox-sizing: border-box;\n\tborder: 1px solid currentColor;\n\tborder-radius: 4px;\n\tpadding: 0.25rem 0.5rem;\n\tfont: inherit;\n\tfont-size: 1rem;\n\tfont-weight: normal;\n\tline-height: 1.4;\n\tmin-block-size: calc(1.4em + 0.5rem + 2px);\n}\n\n.demo list-filter select {\n\t/* Native selects ignore line-height; match the other controls' border box. */\n\tblock-size: calc(1.4em + 0.5rem + 2px);\n}\n\n.fruit-fields {\n\tdisplay: flex;\n\tflex-wrap: wrap;\n\talign-items: end;\n\tgap: 1rem;\n\tmin-inline-size: 0;\n}\n\n.fruit-controls label {\n\tdisplay: flex;\n\tflex-direction: column;\n\tgap: 0.25rem;\n\tmin-inline-size: 0;\n\tmargin: 0;\n}\n\n.fruit-controls input {\n\tmax-inline-size: 100%;\n\tbox-sizing: border-box;\n}\n",
+	"publicFiles": [
+		"README.md",
+		"LICENSE",
+		"list-filter.js",
+		"define.js",
+		"index.js"
+	],
+	"examples": [
+		{
+			"id": "search-reading-list",
+			"title": "Search a reading list",
+			"description": "<p>\n\tUse the <code>for</code> attribute on <code>&lt;list-filter&gt;</code> to\n\treference the list, and add <code>search</code> to enable a labeled search\n\tfield. Matching is case-insensitive and literal.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Reading list code",
+				"live": "Reading list example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<list-filter for=\"reading\" search></list-filter>\n<ol id=\"reading\">\n  <li>\n    <a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\"\n      >CSS reference</a\n    >\n  </li>\n  <li>Progressive enhancement handbook</li>\n  <li>HTML forms guide</li>\n</ol>",
+					"marked": "<mark>&lt;list-filter for=&quot;reading&quot; search&gt;&lt;/list-filter&gt;</mark>\n&lt;ol id=&quot;reading&quot;&gt;\n  &lt;li&gt;\n    &lt;a href=&quot;https://developer.mozilla.org/en-US/docs/Web/CSS&quot;\n      &gt;CSS reference&lt;/a\n    &gt;\n  &lt;/li&gt;\n  &lt;li&gt;Progressive enhancement handbook&lt;/li&gt;\n  &lt;li&gt;HTML forms guide&lt;/li&gt;\n&lt;/ol&gt;"
+				}
+			],
+			"html": "<list-filter for=\"reading\" search></list-filter>\n<ol id=\"reading\">\n\t<li>\n\t\t<a href=\"https://developer.mozilla.org/en-US/docs/Web/CSS\"\n\t\t\t>CSS reference</a\n\t\t>\n\t</li>\n\t<li>Progressive enhancement handbook</li>\n\t<li>HTML forms guide</li>\n</ol>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "raw-categories",
+			"title": "Filter by category",
+			"description": "<p>\n\tAdd the <code>categories</code> attribute to show a dropdown. Give each\n\tdirect list item a <code>data-category</code> value.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Category-only drinks code",
+				"live": "Category-only drinks example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<list-filter for=\"raw-drinks\" categories></list-filter>\n<ul id=\"raw-drinks\">\n  <li data-category=\"cold\">Sparkling water</li>\n  <li data-category=\"hot\">Lemon tea</li>\n  <li data-category=\"cold\">Lemonade</li>\n</ul>",
+					"marked": "<mark>&lt;list-filter for=&quot;raw-drinks&quot; categories&gt;&lt;/list-filter&gt;</mark>\n&lt;ul id=&quot;raw-drinks&quot;&gt;\n  &lt;li data-category=&quot;cold&quot;&gt;Sparkling water&lt;/li&gt;\n  &lt;li data-category=&quot;hot&quot;&gt;Lemon tea&lt;/li&gt;\n  &lt;li data-category=&quot;cold&quot;&gt;Lemonade&lt;/li&gt;\n&lt;/ul&gt;"
+				}
+			],
+			"html": "<list-filter for=\"raw-drinks\" categories></list-filter>\n<ul id=\"raw-drinks\">\n\t<li data-category=\"cold\">Sparkling water</li>\n\t<li data-category=\"hot\">Lemon tea</li>\n\t<li data-category=\"cold\">Lemonade</li>\n</ul>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "mapped-categories",
+			"title": "Give category keys readable labels",
+			"description": "<p>\n\tUse <code>categories-map</code> to map stored category keys to readable\n\tlabels.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Mapped category drinks code",
+				"live": "Mapped category drinks example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<list-filter\n  for=\"mapped-drinks\"\n  categories\n  categories-map='{\"cold\":\"Cold drinks\",\"hot\":\"Hot drinks\"}'\n></list-filter>\n<ul id=\"mapped-drinks\">\n  <li data-category=\"cold\">Sparkling water</li>\n  <li data-category=\"hot\">Lemon tea</li>\n  <li data-category=\"cold\">Lemonade</li>\n</ul>",
+					"marked": "<mark>&lt;list-filter\n  for=&quot;mapped-drinks&quot;\n  categories\n  categories-map='{&quot;cold&quot;:&quot;Cold drinks&quot;,&quot;hot&quot;:&quot;Hot drinks&quot;}'\n&gt;&lt;/list-filter&gt;</mark>\n&lt;ul id=&quot;mapped-drinks&quot;&gt;\n  &lt;li data-category=&quot;cold&quot;&gt;Sparkling water&lt;/li&gt;\n  &lt;li data-category=&quot;hot&quot;&gt;Lemon tea&lt;/li&gt;\n  &lt;li data-category=&quot;cold&quot;&gt;Lemonade&lt;/li&gt;\n&lt;/ul&gt;"
+				}
+			],
+			"html": "<list-filter\n\tfor=\"mapped-drinks\"\n\tcategories\n\tcategories-map='{\"cold\":\"Cold drinks\",\"hot\":\"Hot drinks\"}'\n></list-filter>\n<ul id=\"mapped-drinks\">\n\t<li data-category=\"cold\">Sparkling water</li>\n\t<li data-category=\"hot\">Lemon tea</li>\n\t<li data-category=\"cold\">Lemonade</li>\n</ul>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "combined-filters",
+			"title": "Combine search and categories",
+			"description": "<p>\n\tCombine <code>search</code> and <code>categories</code>. An item must match\n\tboth controls to remain visible.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Drinks code", "live": "Drinks example" },
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<list-filter\n  for=\"drinks\"\n  search\n  categories\n  title=\"Find a drink\"\n  categories-map='{\"cold\":\"Cold drinks\",\"hot\":\"Hot drinks\"}'\n  search-placeholder=\"Try lemon\"\n></list-filter>\n<ul id=\"drinks\">\n  <li data-category=\"cold\">Sparkling water</li>\n  <li data-category=\"hot\">Lemon tea</li>\n  <li data-category=\"cold\">Lemonade</li>\n</ul>",
+					"marked": "<mark>&lt;list-filter\n  for=&quot;drinks&quot;\n  search\n  categories\n  title=&quot;Find a drink&quot;\n  categories-map='{&quot;cold&quot;:&quot;Cold drinks&quot;,&quot;hot&quot;:&quot;Hot drinks&quot;}'\n  search-placeholder=&quot;Try lemon&quot;\n&gt;&lt;/list-filter&gt;</mark>\n&lt;ul id=&quot;drinks&quot;&gt;\n  &lt;li data-category=&quot;cold&quot;&gt;Sparkling water&lt;/li&gt;\n  &lt;li data-category=&quot;hot&quot;&gt;Lemon tea&lt;/li&gt;\n  &lt;li data-category=&quot;cold&quot;&gt;Lemonade&lt;/li&gt;\n&lt;/ul&gt;"
+				}
+			],
+			"html": "<list-filter\n\tfor=\"drinks\"\n\tsearch\n\tcategories\n\ttitle=\"Find a drink\"\n\tcategories-map='{\"cold\":\"Cold drinks\",\"hot\":\"Hot drinks\"}'\n\tsearch-placeholder=\"Try lemon\"\n></list-filter>\n<ul id=\"drinks\">\n\t<li data-category=\"cold\">Sparkling water</li>\n\t<li data-category=\"hot\">Lemon tea</li>\n\t<li data-category=\"cold\">Lemonade</li>\n</ul>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "translated-glossary",
+			"title": "Translate a definition-list filter",
+			"description": "<p>\n\tKeep each term with its definition and override the generated labels for\n\ttranslated controls.\n</p>\n",
+			"lang": "fr",
+			"dir": "ltr",
+			"labels": {
+				"code": "Code du glossaire français",
+				"live": "Exemple de glossaire"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<list-filter\n  for=\"glossary\"\n  categories\n  title=\"Filtrer le glossaire\"\n  categories-label=\"Par catégorie\"\n  categories-placeholder=\"Toutes\"\n  categories-map='{\"html\":\"HTML\",\"css\":\"CSS\"}'\n  reset-label=\"Réinitialiser\"\n  output-label=\"{count} termes\"\n  output-label-one=\"{count} terme\"\n></list-filter>\n<dl id=\"glossary\">\n  <div data-category=\"html\">\n    <dt>Élément</dt>\n    <dd>Une partie du document HTML.</dd>\n  </div>\n  <div data-category=\"css\">\n    <dt>Sélecteur</dt>\n    <dd>Une règle pour cibler des éléments.</dd>\n  </div>\n</dl>",
+					"marked": "<mark>&lt;list-filter\n  for=&quot;glossary&quot;\n  categories\n  title=&quot;Filtrer le glossaire&quot;\n  categories-label=&quot;Par catégorie&quot;\n  categories-placeholder=&quot;Toutes&quot;\n  categories-map='{&quot;html&quot;:&quot;HTML&quot;,&quot;css&quot;:&quot;CSS&quot;}'\n  reset-label=&quot;Réinitialiser&quot;\n  output-label=&quot;{count} termes&quot;\n  output-label-one=&quot;{count} terme&quot;\n&gt;&lt;/list-filter&gt;</mark>\n&lt;dl id=&quot;glossary&quot;&gt;\n  &lt;div data-category=&quot;html&quot;&gt;\n    &lt;dt&gt;Élément&lt;/dt&gt;\n    &lt;dd&gt;Une partie du document HTML.&lt;/dd&gt;\n  &lt;/div&gt;\n  &lt;div data-category=&quot;css&quot;&gt;\n    &lt;dt&gt;Sélecteur&lt;/dt&gt;\n    &lt;dd&gt;Une règle pour cibler des éléments.&lt;/dd&gt;\n  &lt;/div&gt;\n&lt;/dl&gt;"
+				}
+			],
+			"html": "<list-filter\n\tfor=\"glossary\"\n\tcategories\n\ttitle=\"Filtrer le glossaire\"\n\tcategories-label=\"Par catégorie\"\n\tcategories-placeholder=\"Toutes\"\n\tcategories-map='{\"html\":\"HTML\",\"css\":\"CSS\"}'\n\treset-label=\"Réinitialiser\"\n\toutput-label=\"{count} termes\"\n\toutput-label-one=\"{count} terme\"\n></list-filter>\n<dl id=\"glossary\">\n\t<div data-category=\"html\">\n\t\t<dt>Élément</dt>\n\t\t<dd>Une partie du document HTML.</dd>\n\t</div>\n\t<div data-category=\"css\">\n\t\t<dt>Sélecteur</dt>\n\t\t<dd>Une règle pour cibler des éléments.</dd>\n\t</div>\n</dl>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "authored-controls",
+			"title": "Supply your own controls",
+			"description": "<p>\n\tSupply a <code>template</code> and mark fields, reset buttons, and output\n\twith <code>data-list-filter-ref</code> values.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "Template code",
+				"live": "Authored template example"
+			},
+			"live": { "html": "example.html" },
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<list-filter for=\"fruit\" search>\n  <template>\n    <fieldset class=\"fruit-controls\">\n      <legend>Find fruit</legend>\n      <div class=\"fruit-fields\">\n        <label\n          >Fruit name<input\n            type=\"search\"\n            data-list-filter-ref=\"search\"\n        /></label>\n        <button type=\"button\" data-list-filter-ref=\"reset\">\n          Clear\n        </button>\n      </div>\n      <output data-list-filter-ref=\"output\"></output>\n    </fieldset>\n  </template>\n</list-filter>\n<ul id=\"fruit\">\n  <li>Apple</li>\n  <li>Pear</li>\n</ul>",
+					"marked": "<mark>&lt;list-filter for=&quot;fruit&quot; search&gt;</mark>\n  &lt;template&gt;\n    &lt;fieldset class=&quot;fruit-controls&quot;&gt;\n      &lt;legend&gt;Find fruit&lt;/legend&gt;\n      &lt;div class=&quot;fruit-fields&quot;&gt;\n        &lt;label\n          &gt;Fruit name&lt;input\n            type=&quot;search&quot;\n            data-list-filter-ref=&quot;search&quot;\n        /&gt;&lt;/label&gt;\n        &lt;button type=&quot;button&quot; data-list-filter-ref=&quot;reset&quot;&gt;\n          Clear\n        &lt;/button&gt;\n      &lt;/div&gt;\n      &lt;output data-list-filter-ref=&quot;output&quot;&gt;&lt;/output&gt;\n    &lt;/fieldset&gt;\n  &lt;/template&gt;\n<mark>&lt;/list-filter&gt;</mark>\n&lt;ul id=&quot;fruit&quot;&gt;\n  &lt;li&gt;Apple&lt;/li&gt;\n  &lt;li&gt;Pear&lt;/li&gt;\n&lt;/ul&gt;"
+				}
+			],
+			"html": "<list-filter for=\"fruit\" search>\n\t<template>\n\t\t<fieldset class=\"fruit-controls\">\n\t\t\t<legend>Find fruit</legend>\n\t\t\t<div class=\"fruit-fields\">\n\t\t\t\t<label\n\t\t\t\t\t>Fruit name<input\n\t\t\t\t\t\ttype=\"search\"\n\t\t\t\t\t\tdata-list-filter-ref=\"search\"\n\t\t\t\t/></label>\n\t\t\t\t<button type=\"button\" data-list-filter-ref=\"reset\">\n\t\t\t\t\tClear\n\t\t\t\t</button>\n\t\t\t</div>\n\t\t\t<output data-list-filter-ref=\"output\"></output>\n\t\t</fieldset>\n\t</template>\n</list-filter>\n<ul id=\"fruit\">\n\t<li>Apple</li>\n\t<li>Pear</li>\n</ul>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "reference-recovery",
+			"title": "Recover from a missing list reference",
+			"description": "<p>\n\tIf <code>for</code> names a missing ID, the component leaves the list\n\tavailable and adds no controls. Correct the reference to recover.\n</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": { "code": "Recovery code", "live": "Recovery example" },
+			"live": {
+				"html": "example.html",
+				"behavior": { "file": "behavior.js", "export": "mount" }
+			},
+			"sources": [
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<list-filter id=\"recovery\" for=\"missing-list\" search></list-filter>\n<ul id=\"recovery-list\">\n  <li>Original content stays available.</li>\n</ul>\n<button id=\"repair\" type=\"button\">Correct the list reference</button>",
+					"marked": "<mark>&lt;list-filter id=&quot;recovery&quot; for=&quot;missing-list&quot; search&gt;&lt;/list-filter&gt;</mark>\n&lt;ul id=&quot;recovery-list&quot;&gt;\n  &lt;li&gt;Original content stays available.&lt;/li&gt;\n&lt;/ul&gt;\n&lt;button id=&quot;repair&quot; type=&quot;button&quot;&gt;Correct the list reference&lt;/button&gt;"
+				},
+				{
+					"file": "behavior.js",
+					"language": "javascript",
+					"code": "export function mount(root) {\n  const recovery = root.querySelector('#recovery');\n  const repair = root.querySelector('#repair');\n  const handleRepair = () => {\n    recovery.htmlFor = 'recovery-list';\n  };\n  repair?.addEventListener('click', handleRepair);\n  return () => repair?.removeEventListener('click', handleRepair);\n}",
+					"marked": "<mark>export function mount(root) {\n  const recovery = root.querySelector('#recovery');\n  const repair = root.querySelector('#repair');\n  const handleRepair = () =&gt; {\n    recovery.htmlFor = 'recovery-list';\n  };\n  repair?.addEventListener('click', handleRepair);\n  return () =&gt; repair?.removeEventListener('click', handleRepair);\n}</mark>"
+				}
+			],
+			"storybook": false,
+			"html": "<list-filter id=\"recovery\" for=\"missing-list\" search></list-filter>\n<ul id=\"recovery-list\">\n\t<li>Original content stays available.</li>\n</ul>\n<button id=\"repair\" type=\"button\">Correct the list reference</button>\n",
+			"styles": "",
+			"behavior": "export function mount(root) {\n\tconst recovery = root.querySelector('#recovery');\n\tconst repair = root.querySelector('#repair');\n\tconst handleRepair = () => {\n\t\trecovery.htmlFor = 'recovery-list';\n\t};\n\trepair?.addEventListener('click', handleRepair);\n\treturn () => repair?.removeEventListener('click', handleRepair);\n}\n",
+			"behaviorPath": "../examples/reference-recovery/behavior.js"
+		},
+		{
+			"id": "esm-registration",
+			"title": "Import and register the class",
+			"description": "<p>This page imports the class from esm.sh and registers it explicitly.</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "esm.sh registration code",
+				"live": "esm.sh registration example"
+			},
+			"live": {
+				"html": "example.html",
+				"context": "inline",
+				"behavior": null
+			},
+			"sources": [
+				{
+					"file": "registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { ListFilterElement } from 'https://esm.sh/@aarongustafson/list-filter@1.1.1/list-filter.js?bundle&target=es2022';\n  if (!customElements.get('list-filter'))\n    customElements.define('list-filter', ListFilterElement);\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { ListFilterElement } from 'https://esm.sh/@aarongustafson/list-filter@1.1.1/list-filter.js?bundle&amp;target=es2022';\n  if (!customElements.get('list-filter'))\n    customElements.define('list-filter', ListFilterElement);\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<list-filter for=\"drinks\" search></list-filter>\n<ul id=\"drinks\">\n  <li>Lemon tea</li>\n  <li>Sparkling water</li>\n</ul>",
+					"marked": "<mark>&lt;list-filter for=&quot;drinks&quot; search&gt;&lt;/list-filter&gt;</mark>\n&lt;ul id=&quot;drinks&quot;&gt;\n  &lt;li&gt;Lemon tea&lt;/li&gt;\n  &lt;li&gt;Sparkling water&lt;/li&gt;\n&lt;/ul&gt;"
+				}
+			],
+			"html": "<list-filter for=\"drinks\" search></list-filter>\n<ul id=\"drinks\">\n\t<li>Lemon tea</li>\n\t<li>Sparkling water</li>\n</ul>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		},
+		{
+			"id": "unpkg-registration",
+			"title": "Import and call the registration helper",
+			"description": "<p>This page imports the registration helper from unpkg.</p>\n",
+			"lang": "en",
+			"dir": "ltr",
+			"labels": {
+				"code": "unpkg registration code",
+				"live": "unpkg registration example"
+			},
+			"live": {
+				"html": "example.html",
+				"context": "inline",
+				"behavior": null
+			},
+			"sources": [
+				{
+					"file": "registration.html",
+					"language": "html",
+					"code": "<script type=\"module\">\n  import { defineListFilter } from 'https://unpkg.com/@aarongustafson/list-filter@latest/define.js?module';\n  defineListFilter();\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { defineListFilter } from 'https://unpkg.com/@aarongustafson/list-filter@latest/define.js?module';\n  defineListFilter();\n&lt;/script&gt;</mark>"
+				},
+				{
+					"file": "example.html",
+					"language": "html",
+					"code": "<list-filter for=\"drinks\" categories></list-filter>\n<ul id=\"drinks\">\n  <li data-category=\"hot\">Lemon tea</li>\n  <li data-category=\"cold\">Sparkling water</li>\n</ul>",
+					"marked": "<mark>&lt;list-filter for=&quot;drinks&quot; categories&gt;&lt;/list-filter&gt;</mark>\n&lt;ul id=&quot;drinks&quot;&gt;\n  &lt;li data-category=&quot;hot&quot;&gt;Lemon tea&lt;/li&gt;\n  &lt;li data-category=&quot;cold&quot;&gt;Sparkling water&lt;/li&gt;\n&lt;/ul&gt;"
+				}
+			],
+			"html": "<list-filter for=\"drinks\" categories></list-filter>\n<ul id=\"drinks\">\n\t<li data-category=\"hot\">Lemon tea</li>\n\t<li data-category=\"cold\">Sparkling water</li>\n</ul>\n",
+			"styles": "",
+			"behavior": null,
+			"behaviorPath": null
+		}
+	]
+}

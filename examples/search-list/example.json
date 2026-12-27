@@ -1,0 +1,10 @@
+{
+	"id": "search-reading-list",
+	"title": "Search a reading list",
+	"description": "description.html",
+	"lang": "en",
+	"dir": "ltr",
+	"labels": { "code": "Reading list code", "live": "Reading list example" },
+	"live": { "html": "example.html" },
+	"sources": [{ "file": "example.html", "language": "html" }]
+}

@@ -3,7 +3,7 @@
 	<head>
 		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>&lt;list-filter&gt; examples</title>
+		<title>&lt;list-filter&gt; Web Component Demo</title>
 		<link rel="stylesheet" href="./demo-shell.css" />
 		<link rel="stylesheet" href="./styles.css" />
 	</head>
@@ -12,14 +12,23 @@
 		<header>
 			<p class="eyebrow">Web component / Examples</p>
 			<h1>&lt;list-filter&gt;</h1>
-			<p class="lede">
-				Filter ordered (<code>ol</code>), unordered (<code>ul</code>),
-				and grouped definition (<code>dl</code>) lists without replacing
-				their content. Add a search field, a category dropdown, or both.
-				See the <a href="../README.md">README</a> for the full API.
-			</p>
+			<div class="lede">
+				<p>
+					Filter ordered (<code>ol</code>), unordered
+					(<code>ul</code>), and grouped definition (<code>dl</code>)
+					lists without replacing their content. Add a search field, a
+					category dropdown, or both. See the
+					<a href="../README.md">README</a> for the full API.
+				</p>
+			</div>
 			<nav aria-label="Component resources">
-				<a href="../README.md">Read the README</a>
+				<a
+					href="https://github.com/aarongustafson/list-filter/blob/main/README.md"
+					>Read the README</a
+				>
+				<a href="https://github.com/aarongustafson/list-filter"
+					>View on GitHub</a
+				>
 				<a href="./esm.html">esm.sh example</a>
 				<a href="./unpkg.html">unpkg example</a>
 			</nav>
@@ -56,19 +65,6 @@
 		</header>
 		<main id="main" tabindex="-1">
 			<p
-				id="component-status"
-				role="status"
-				data-failure-message="Filter controls could not load. The original lists remain available."
-			>
-				Loading filter controls. The original lists remain available.
-			</p>
-			<noscript
-				><p>
-					JavaScript is off. Browse the original lists below; no items
-					are filtered.
-				</p></noscript
-			>
-			<p
 				id="microlighter-status"
 				class="enhancement-status"
 				role="status"
@@ -77,6 +73,19 @@
 				data-failure-message="MicroLighter could not load. Code remains readable and selectable; the component loads independently."
 				data-theme-failure-message="Code highlighting and Copy controls are available, but the syntax theme could not load. The component loads independently."
 			></p>
+			<p
+				id="component-status"
+				role="status"
+				data-failure-message="Filter controls could not load. The original lists remain available."
+			>
+				Loading filter controls. The original lists remain available.
+			</p>
+			<noscript>
+				<p>
+					JavaScript is off. Browse the original lists below; no items
+					are filtered.
+				</p>
+			</noscript>
 
 			<section class="demo-section" id="search-reading-list">
 				<h2>Search a reading list</h2>
@@ -84,10 +93,9 @@
 					Use the <code>for</code> attribute on
 					<code>&lt;list-filter&gt;</code> to reference the list, and
 					add <code>search</code> to enable a labeled search field.
-					Try “CSS” or “progressive”. Matching is case-insensitive and
-					literal. Reset brings back the full list without changing
-					its order.
+					Matching is case-insensitive and literal.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -98,11 +106,16 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Reading list code"
 								tabindex="0"
-							><code><mark>&lt;list-filter for="reading" search&gt;&lt;/list-filter&gt;</mark>
-&lt;ol id="reading"&gt;
-  &lt;li&gt;&lt;a href="https://developer.mozilla.org/en-US/docs/Web/CSS"&gt;CSS reference&lt;/a&gt;&lt;/li&gt;
+								aria-label="Reading list code"
+								data-language="html"
+							><code><mark>&lt;list-filter for=&quot;reading&quot; search&gt;&lt;/list-filter&gt;</mark>
+&lt;ol id=&quot;reading&quot;&gt;
+  &lt;li&gt;
+    &lt;a href=&quot;https://developer.mozilla.org/en-US/docs/Web/CSS&quot;
+      &gt;CSS reference&lt;/a
+    &gt;
+  &lt;/li&gt;
   &lt;li&gt;Progressive enhancement handbook&lt;/li&gt;
   &lt;li&gt;HTML forms guide&lt;/li&gt;
 &lt;/ol&gt;</code></pre>
@@ -127,17 +140,14 @@
 					</tabbed-interface>
 				</div>
 			</section>
-
 			<section class="demo-section" id="raw-categories">
 				<h2>Filter by category</h2>
 				<p>
-					Add the <code>categories</code> attribute to show a dropdown
-					without a search field. Give each direct list item a
-					<code>data-category</code> value. The dropdown uses those
-					values as its option labels, with repeated values appearing
-					only once. Choose “cold” or “hot” to filter the drinks;
-					choose “All” to show the full list again.
+					Add the <code>categories</code> attribute to show a
+					dropdown. Give each direct list item a
+					<code>data-category</code> value.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -148,13 +158,14 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Category-only drinks code"
 								tabindex="0"
-							><code><mark>&lt;list-filter for="raw-drinks" categories&gt;&lt;/list-filter&gt;</mark>
-&lt;ul id="raw-drinks"&gt;
-  &lt;li <mark>data-category="cold"</mark>&gt;Sparkling water&lt;/li&gt;
-  &lt;li <mark>data-category="hot"</mark>&gt;Lemon tea&lt;/li&gt;
-  &lt;li <mark>data-category="cold"</mark>&gt;Lemonade&lt;/li&gt;
+								aria-label="Category-only drinks code"
+								data-language="html"
+							><code><mark>&lt;list-filter for=&quot;raw-drinks&quot; categories&gt;&lt;/list-filter&gt;</mark>
+&lt;ul id=&quot;raw-drinks&quot;&gt;
+  &lt;li data-category=&quot;cold&quot;&gt;Sparkling water&lt;/li&gt;
+  &lt;li data-category=&quot;hot&quot;&gt;Lemon tea&lt;/li&gt;
+  &lt;li data-category=&quot;cold&quot;&gt;Lemonade&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
@@ -175,17 +186,13 @@
 					</tabbed-interface>
 				</div>
 			</section>
-
 			<section class="demo-section" id="mapped-categories">
 				<h2>Give category keys readable labels</h2>
 				<p>
-					Use the <code>categories-map</code> attribute when the
-					stored category keys need different display labels. Supply a
-					JSON object mapping each key to its label. This example
-					displays “Cold drinks” and “Hot drinks” but still matches
-					the original <code>cold</code> and <code>hot</code> values
-					in the list. Unmapped values keep their raw labels.
+					Use <code>categories-map</code> to map stored category keys
+					to readable labels.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -196,14 +203,18 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Mapped category drinks code"
 								tabindex="0"
-							><code><mark>&lt;list-filter for="mapped-drinks" categories
-  categories-map='{"cold":"Cold drinks","hot":"Hot drinks"}'&gt;&lt;/list-filter&gt;</mark>
-&lt;ul id="mapped-drinks"&gt;
-  &lt;li <mark>data-category="cold"</mark>&gt;Sparkling water&lt;/li&gt;
-  &lt;li <mark>data-category="hot"</mark>&gt;Lemon tea&lt;/li&gt;
-  &lt;li <mark>data-category="cold"</mark>&gt;Lemonade&lt;/li&gt;
+								aria-label="Mapped category drinks code"
+								data-language="html"
+							><code><mark>&lt;list-filter
+  for=&quot;mapped-drinks&quot;
+  categories
+  categories-map='{&quot;cold&quot;:&quot;Cold drinks&quot;,&quot;hot&quot;:&quot;Hot drinks&quot;}'
+&gt;&lt;/list-filter&gt;</mark>
+&lt;ul id=&quot;mapped-drinks&quot;&gt;
+  &lt;li data-category=&quot;cold&quot;&gt;Sparkling water&lt;/li&gt;
+  &lt;li data-category=&quot;hot&quot;&gt;Lemon tea&lt;/li&gt;
+  &lt;li data-category=&quot;cold&quot;&gt;Lemonade&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
@@ -225,22 +236,13 @@
 					</tabbed-interface>
 				</div>
 			</section>
-
 			<section class="demo-section" id="combined-filters">
 				<h2>Combine search and categories</h2>
 				<p>
-					Add both <code>search</code> and <code>categories</code> to
-					offer both controls. An item must match the search term and
-					the selected category to stay visible. Try searching for
-					“lemon” and choosing “Hot drinks”. Choose “All” to clear
-					only the category, or use Reset to clear both filters.
-					Search for “coffee” to try a zero-result state.
+					Combine <code>search</code> and <code>categories</code>. An
+					item must match both controls to remain visible.
 				</p>
-				<p>
-					Customize the legend with <code>title</code>, and use
-					<code>search-placeholder</code> to give a search hint
-					without replacing the field’s label.
-				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -251,16 +253,21 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Drinks code"
 								tabindex="0"
-							><code><mark>&lt;list-filter for="drinks" search categories
-  title="Find a drink"
-  categories-map='{"cold":"Cold drinks","hot":"Hot drinks"}'
-  search-placeholder="Try lemon"&gt;&lt;/list-filter&gt;</mark>
-&lt;ul id="drinks"&gt;
-  &lt;li <mark>data-category="cold"</mark>&gt;Sparkling water&lt;/li&gt;
-  &lt;li <mark>data-category="hot"</mark>&gt;Lemon tea&lt;/li&gt;
-  &lt;li <mark>data-category="cold"</mark>&gt;Lemonade&lt;/li&gt;
+								aria-label="Drinks code"
+								data-language="html"
+							><code><mark>&lt;list-filter
+  for=&quot;drinks&quot;
+  search
+  categories
+  title=&quot;Find a drink&quot;
+  categories-map='{&quot;cold&quot;:&quot;Cold drinks&quot;,&quot;hot&quot;:&quot;Hot drinks&quot;}'
+  search-placeholder=&quot;Try lemon&quot;
+&gt;&lt;/list-filter&gt;</mark>
+&lt;ul id=&quot;drinks&quot;&gt;
+  &lt;li data-category=&quot;cold&quot;&gt;Sparkling water&lt;/li&gt;
+  &lt;li data-category=&quot;hot&quot;&gt;Lemon tea&lt;/li&gt;
+  &lt;li data-category=&quot;cold&quot;&gt;Lemonade&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
@@ -278,25 +285,17 @@
 								<li data-category="hot">Lemon tea</li>
 								<li data-category="cold">Lemonade</li>
 							</ul>
-							<p>
-								Nothing shown? Clear the category, edit the
-								search term, or reset.
-							</p>
 						</div>
 					</tabbed-interface>
 				</div>
 			</section>
-
 			<section class="demo-section" id="translated-glossary">
 				<h2>Translate a definition-list filter</h2>
 				<p>
-					Keep each term with its definition by wrapping them in a
-					direct <code>div</code> child of the <code>dl</code>.
-					Override the generated labels to translate the controls, and
-					use <code>output-label</code> with
-					<code>output-label-*</code> variants for translated counts.
-					Set <code>lang</code> to select the language’s plural rules.
+					Keep each term with its definition and override the
+					generated labels for translated controls.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -307,24 +306,29 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Code du glossaire français"
 								tabindex="0"
+								aria-label="Code du glossaire français"
 								lang="fr"
 								data-language="html"
-							><code><mark>&lt;list-filter for="glossary" categories
-  title="Filtrer le glossaire"
-  categories-label="Par catégorie"
-  categories-placeholder="Toutes"
-  categories-map='{"html":"HTML","css":"CSS"}'
-  reset-label="Réinitialiser"
-  output-label="{count} termes"
-  output-label-one="{count} terme"&gt;&lt;/list-filter&gt;</mark>
-&lt;dl id="glossary"&gt;
-  &lt;div <mark>data-category="html"</mark>&gt;
-    &lt;dt&gt;Élément&lt;/dt&gt;&lt;dd&gt;Une partie du document HTML.&lt;/dd&gt;
+							><code><mark>&lt;list-filter
+  for=&quot;glossary&quot;
+  categories
+  title=&quot;Filtrer le glossaire&quot;
+  categories-label=&quot;Par catégorie&quot;
+  categories-placeholder=&quot;Toutes&quot;
+  categories-map='{&quot;html&quot;:&quot;HTML&quot;,&quot;css&quot;:&quot;CSS&quot;}'
+  reset-label=&quot;Réinitialiser&quot;
+  output-label=&quot;{count} termes&quot;
+  output-label-one=&quot;{count} terme&quot;
+&gt;&lt;/list-filter&gt;</mark>
+&lt;dl id=&quot;glossary&quot;&gt;
+  &lt;div data-category=&quot;html&quot;&gt;
+    &lt;dt&gt;Élément&lt;/dt&gt;
+    &lt;dd&gt;Une partie du document HTML.&lt;/dd&gt;
   &lt;/div&gt;
-  &lt;div <mark>data-category="css"</mark>&gt;
-    &lt;dt&gt;Sélecteur&lt;/dt&gt;&lt;dd&gt;Une règle pour cibler des éléments.&lt;/dd&gt;
+  &lt;div data-category=&quot;css&quot;&gt;
+    &lt;dt&gt;Sélecteur&lt;/dt&gt;
+    &lt;dd&gt;Une règle pour cibler des éléments.&lt;/dd&gt;
   &lt;/div&gt;
 &lt;/dl&gt;</code></pre>
 						</micro-lighter>
@@ -359,21 +363,14 @@
 					</tabbed-interface>
 				</div>
 			</section>
-
 			<section class="demo-section" id="authored-controls">
 				<h2>Supply your own controls</h2>
 				<p>
-					Supply a <code>template</code> as a direct child of
-					<code>&lt;list-filter&gt;</code> to use your own controls.
-					Mark each enabled field, reset button, and output with its
-					<code>data-list-filter-ref</code> value so the component can
-					wire them up. Provide native labels and a legend.
+					Supply a <code>template</code> and mark fields, reset
+					buttons, and output with
+					<code>data-list-filter-ref</code> values.
 				</p>
-				<p>
-					The component clones your template into light DOM; the
-					original template stays inert. This example groups the field
-					and button in a wrapping row, with the result count below.
-				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -384,23 +381,31 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Template code"
 								tabindex="0"
-							><code><mark>&lt;list-filter for="fruit" search&gt;</mark>
+								aria-label="Template code"
+								data-language="html"
+							><code><mark>&lt;list-filter for=&quot;fruit&quot; search&gt;</mark>
   &lt;template&gt;
-    &lt;fieldset class="fruit-controls"&gt;
+    &lt;fieldset class=&quot;fruit-controls&quot;&gt;
       &lt;legend&gt;Find fruit&lt;/legend&gt;
-      &lt;div class="fruit-fields"&gt;
-        &lt;label&gt;Fruit name
-          &lt;input type="search" <mark>data-list-filter-ref="search"</mark>&gt;
-        &lt;/label&gt;
-        &lt;button type="button" <mark>data-list-filter-ref="reset"</mark>&gt;Clear&lt;/button&gt;
+      &lt;div class=&quot;fruit-fields&quot;&gt;
+        &lt;label
+          &gt;Fruit name&lt;input
+            type=&quot;search&quot;
+            data-list-filter-ref=&quot;search&quot;
+        /&gt;&lt;/label&gt;
+        &lt;button type=&quot;button&quot; data-list-filter-ref=&quot;reset&quot;&gt;
+          Clear
+        &lt;/button&gt;
       &lt;/div&gt;
-      &lt;output <mark>data-list-filter-ref="output"</mark>&gt;&lt;/output&gt;
+      &lt;output data-list-filter-ref=&quot;output&quot;&gt;&lt;/output&gt;
     &lt;/fieldset&gt;
   &lt;/template&gt;
 <mark>&lt;/list-filter&gt;</mark>
-&lt;ul id="fruit"&gt;&lt;li&gt;Apple&lt;/li&gt;&lt;li&gt;Pear&lt;/li&gt;&lt;/ul&gt;</code></pre>
+&lt;ul id=&quot;fruit&quot;&gt;
+  &lt;li&gt;Apple&lt;/li&gt;
+  &lt;li&gt;Pear&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div
@@ -413,8 +418,7 @@
 										<legend>Find fruit</legend>
 										<div class="fruit-fields">
 											<label
-												>Fruit name
-												<input
+												>Fruit name<input
 													type="search"
 													data-list-filter-ref="search"
 											/></label>
@@ -439,15 +443,14 @@
 					</tabbed-interface>
 				</div>
 			</section>
-
 			<section class="demo-section" id="reference-recovery">
 				<h2>Recover from a missing list reference</h2>
 				<p>
-					Give <code>for</code> the ID of an existing list. If that ID
-					is missing, the component leaves the list unfiltered and
-					adds no controls or visible message. Use the button below to
-					correct this example’s reference and enable its filter.
+					If <code>for</code> names a missing ID, the component leaves
+					the list available and adds no controls. Correct the
+					reference to recover.
 				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -458,13 +461,27 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Recovery code"
 								tabindex="0"
-							><code><mark>&lt;list-filter id="recovery" for="missing-list" search&gt;&lt;/list-filter&gt;</mark>
-&lt;ul id="recovery-list"&gt;
+								aria-label="Recovery code"
+								data-language="html"
+							><code><mark>&lt;list-filter id=&quot;recovery&quot; for=&quot;missing-list&quot; search&gt;&lt;/list-filter&gt;</mark>
+&lt;ul id=&quot;recovery-list&quot;&gt;
   &lt;li&gt;Original content stays available.&lt;/li&gt;
 &lt;/ul&gt;
-&lt;!-- Correct the reference to recover: for="recovery-list". --&gt;</code></pre>
+&lt;button id=&quot;repair&quot; type=&quot;button&quot;&gt;Correct the list reference&lt;/button&gt;
+
+&lt;script type="module"&gt;
+<mark>export function mount(root) {
+  const recovery = root.querySelector('#recovery');
+  const repair = root.querySelector('#repair');
+  const handleRepair = () =&gt; {
+    recovery.htmlFor = 'recovery-list';
+  };
+  repair?.addEventListener('click', handleRepair);
+  return () =&gt; repair?.removeEventListener('click', handleRepair);
+}</mark>
+<mark>mount(document);</mark>
+&lt;/script&gt;</code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
 						<div class="demo" data-demo-label="Recovery example">
@@ -488,13 +505,20 @@
 			<p>
 				Made with ❤️ by
 				<a href="https://github.com/aarongustafson">Aaron Gustafson</a>.
-				View the source on
-				<a href="https://github.com/aarongustafson/list-filter"
-					>GitHub</a
-				>.
 			</p>
 		</footer>
-		<script src="./examples.js" type="module"></script>
-		<script src="./code-examples.js" type="module"></script>
+		<script type="module">
+			const status = document.getElementById('component-status');
+			try {
+				await import('../define.js');
+				status.hidden = true;
+			} catch (error) {
+				console.error('Filter controls could not load.', error);
+				status.textContent = status.dataset.failureMessage;
+				status.hidden = false;
+			}
+		</script>
+		<script type="module" src="./example-behaviors.js"></script>
+		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

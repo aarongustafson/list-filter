@@ -1,0 +1,13 @@
+{
+	"id": "translated-glossary",
+	"title": "Translate a definition-list filter",
+	"description": "description.html",
+	"lang": "fr",
+	"dir": "ltr",
+	"labels": {
+		"code": "Code du glossaire français",
+		"live": "Exemple de glossaire"
+	},
+	"live": { "html": "example.html" },
+	"sources": [{ "file": "example.html", "language": "html" }]
+}

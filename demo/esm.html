@@ -1,22 +1,37 @@
 <!doctype html>
 <html lang="en">
 	<head>
-		<meta charset="utf-8" />
+		<meta charset="UTF-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<title>list-filter via esm.sh</title>
+		<title>&lt;list-filter&gt; esm.sh Example</title>
 		<link rel="stylesheet" href="./demo-shell.css" />
 		<link rel="stylesheet" href="./styles.css" />
 	</head>
 	<body data-demo-page="full" data-syntax-theme="github">
 		<a class="skip-link" href="#main">Skip to examples</a>
 		<header>
-			<h1>esm.sh CDN sanity check</h1>
-			<p>
-				This page loads the component class from <code>esm.sh</code> and
-				registers it manually. The package is not published yet; until
-				then, the original list remains available without filter
-				controls. <a href="../README.md">Read the README</a>.
-			</p>
+			<p class="eyebrow">Web component / esm.sh</p>
+			<h1>&lt;list-filter&gt;</h1>
+			<div class="lede">
+				<p>
+					Filter ordered (<code>ol</code>), unordered
+					(<code>ul</code>), and grouped definition (<code>dl</code>)
+					lists without replacing their content. Add a search field, a
+					category dropdown, or both. See the
+					<a href="../README.md">README</a> for the full API.
+				</p>
+			</div>
+			<nav aria-label="Component resources">
+				<a
+					href="https://github.com/aarongustafson/list-filter/blob/main/README.md"
+					>Read the README</a
+				>
+				<a href="https://github.com/aarongustafson/list-filter"
+					>View on GitHub</a
+				>
+				<a href="./index.html">All examples</a>
+				<a href="./unpkg.html">unpkg example</a>
+			</nav>
 			<div
 				id="demo-tabs-controls"
 				class="demo-tabs-controls"
@@ -61,6 +76,11 @@
 
 			<section class="demo-section" id="esm-registration">
 				<h2>Import and register the class</h2>
+				<p>
+					This page imports the class from esm.sh and registers it
+					explicitly.
+				</p>
+
 				<div class="code-demo-pair">
 					<tabbed-interface data-demo-tabs presentation="linear">
 						<h3 data-demo-tab="code" hidden>Code</h3>
@@ -71,25 +91,26 @@
 							data-label="HTML"
 						>
 							<pre
-								aria-label="Import and register the class code 1"
 								tabindex="0"
-							><code>&lt;script type="module"&gt;
-  <mark>import { ListFilterElement } from
-    'https://esm.sh/@aarongustafson/list-filter@1.1.1/list-filter.js?bundle&amp;target=es2022';</mark>
+								aria-label="esm.sh registration code"
+								data-language="html"
+							><code><mark>&lt;script type=&quot;module&quot;&gt;
+  import { ListFilterElement } from 'https://esm.sh/@aarongustafson/list-filter@1.1.1/list-filter.js?bundle&amp;target=es2022';
+  if (!customElements.get('list-filter'))
+    customElements.define('list-filter', ListFilterElement);
+&lt;/script&gt;</mark>
 
-  if (!<mark>customElements.get('list-filter')</mark>) {
-    <mark>customElements.define('list-filter', ListFilterElement);</mark>
-  }
-&lt;/script&gt;
-
-<mark>&lt;list-filter for="drinks" search&gt;&lt;/list-filter&gt;</mark>
-&lt;ul id="drinks"&gt;
+<mark>&lt;list-filter for=&quot;drinks&quot; search&gt;&lt;/list-filter&gt;</mark>
+&lt;ul id=&quot;drinks&quot;&gt;
   &lt;li&gt;Lemon tea&lt;/li&gt;
   &lt;li&gt;Sparkling water&lt;/li&gt;
 &lt;/ul&gt;</code></pre>
 						</micro-lighter>
 						<h3 data-demo-tab="live" hidden>Live example</h3>
-						<div class="demo" data-demo-label="Live example">
+						<div
+							class="demo"
+							data-demo-label="esm.sh registration example"
+						>
 							<list-filter for="drinks" search></list-filter>
 							<ul id="drinks">
 								<li>Lemon tea</li>
@@ -106,14 +127,12 @@
 				<a href="https://github.com/aarongustafson">Aaron Gustafson</a>.
 			</p>
 		</footer>
-
 		<script type="module">
 			import { ListFilterElement } from 'https://esm.sh/@aarongustafson/list-filter@1.1.1/list-filter.js?bundle&target=es2022';
-
-			if (!customElements.get('list-filter')) {
+			if (!customElements.get('list-filter'))
 				customElements.define('list-filter', ListFilterElement);
-			}
 		</script>
+
 		<script type="module" src="./code-examples.js"></script>
 	</body>
 </html>

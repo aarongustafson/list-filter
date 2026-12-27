@@ -1,0 +1,22 @@
+<list-filter for="fruit" search>
+	<template>
+		<fieldset class="fruit-controls">
+			<legend>Find fruit</legend>
+			<div class="fruit-fields">
+				<label
+					>Fruit name<input
+						type="search"
+						data-list-filter-ref="search"
+				/></label>
+				<button type="button" data-list-filter-ref="reset">
+					Clear
+				</button>
+			</div>
+			<output data-list-filter-ref="output"></output>
+		</fieldset>
+	</template>
+</list-filter>
+<ul id="fruit">
+	<li>Apple</li>
+	<li>Pear</li>
+</ul>
