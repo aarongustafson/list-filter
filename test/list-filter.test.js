@@ -591,11 +591,16 @@ describe('list-filter', () => {
 				)?.fieldName,
 			).toBe(member.name);
 		}
-		const [pack] = JSON.parse(
+		const packResult = JSON.parse(
 			execFileSync('npm', ['pack', '--dry-run', '--json'], {
 				encoding: 'utf8',
 			}),
 		);
+		const packages = Array.isArray(packResult)
+			? packResult
+			: Object.values(packResult);
+		expect(packages).toHaveLength(1);
+		const [pack] = packages;
 		expect(pack.files.map(({ path }) => path)).toEqual(
 			expect.arrayContaining([
 				'list-filter.js',
