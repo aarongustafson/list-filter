@@ -69,11 +69,12 @@ the examples and catalog, and stages those files. The postversion hook still
 pushes commits and tags. Run a version bump only as an approved release action.
 
 1. Clone the repository
-2. Use the npm version in `package.json` (`npm@12.2.3`) with Node.js 26.
-3. Install dependencies: `npm ci --strict-allow-scripts --allow-git=none --allow-remote=none`
-4. Make your changes
-5. Run tests: `npm test`
-6. Run linter: `npm run lint`
+2. Use Node.js 26.
+3. Install the tested npm version: `npm install -g npm@12.2.3 --ignore-scripts`
+4. Install dependencies: `npm ci --strict-allow-scripts --allow-git=none --allow-remote=none`
+5. Make your changes
+6. Run tests: `npm test`
+7. Run linter: `npm run lint`
 
 ### Dependency install scripts
 
