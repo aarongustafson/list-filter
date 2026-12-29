@@ -326,6 +326,9 @@ does not trigger another hidden-attribute write.
 
 ## Demos and development
 
+Follow [the development setup](CONTRIBUTING.md#development-setup) for the
+required Node.js/npm versions and a clean dependency install.
+
 Browser CI uses the official Playwright image rather than downloading browser
 engines and system packages on each run. Keep its version in
 `.github/workflows/ci.yml` aligned with the locked Playwright packages;
@@ -342,7 +345,6 @@ network data, so review their contents before sharing.
   with useful native lists if loading fails.
 
 ```sh
-npm ci
 npm run test:run
 npm run test:types
 npm run lint
