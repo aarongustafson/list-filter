@@ -5,7 +5,7 @@
 		"package": "@aarongustafson/list-filter",
 		"tagName": "list-filter",
 		"registrationExport": "./define.js",
-		"version": "1.1.1"
+		"version": "1.2.0"
 	},
 	"styles": ".demo list-filter :is(input[type='search'], select, button[type='button']) {\n\tbox-sizing: border-box;\n\tborder: 1px solid currentColor;\n\tborder-radius: 4px;\n\tpadding: 0.25rem 0.5rem;\n\tfont: inherit;\n\tfont-size: 1rem;\n\tfont-weight: normal;\n\tline-height: 1.4;\n\tmin-block-size: calc(1.4em + 0.5rem + 2px);\n}\n\n.demo list-filter select {\n\t/* Native selects ignore line-height; match the other controls' border box. */\n\tblock-size: calc(1.4em + 0.5rem + 2px);\n}\n\n.fruit-fields {\n\tdisplay: flex;\n\tflex-wrap: wrap;\n\talign-items: end;\n\tgap: 1rem;\n\tmin-inline-size: 0;\n}\n\n.fruit-controls label {\n\tdisplay: flex;\n\tflex-direction: column;\n\tgap: 0.25rem;\n\tmin-inline-size: 0;\n\tmargin: 0;\n}\n\n.fruit-controls input {\n\tmax-inline-size: 100%;\n\tbox-sizing: border-box;\n}\n",
 	"publicFiles": [
@@ -207,8 +207,8 @@
 				{
 					"file": "registration.html",
 					"language": "html",
-					"code": "<script type=\"module\">\n  import { ListFilterElement } from 'https://esm.sh/@aarongustafson/list-filter@1.1.1/list-filter.js?bundle&target=es2022';\n  if (!customElements.get('list-filter'))\n    customElements.define('list-filter', ListFilterElement);\n</script>",
-					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { ListFilterElement } from 'https://esm.sh/@aarongustafson/list-filter@1.1.1/list-filter.js?bundle&amp;target=es2022';\n  if (!customElements.get('list-filter'))\n    customElements.define('list-filter', ListFilterElement);\n&lt;/script&gt;</mark>"
+					"code": "<script type=\"module\">\n  import { ListFilterElement } from 'https://esm.sh/@aarongustafson/list-filter@1.2.0/list-filter.js?bundle&target=es2022';\n  if (!customElements.get('list-filter'))\n    customElements.define('list-filter', ListFilterElement);\n</script>",
+					"marked": "<mark>&lt;script type=&quot;module&quot;&gt;\n  import { ListFilterElement } from 'https://esm.sh/@aarongustafson/list-filter@1.2.0/list-filter.js?bundle&amp;target=es2022';\n  if (!customElements.get('list-filter'))\n    customElements.define('list-filter', ListFilterElement);\n&lt;/script&gt;</mark>"
 				},
 				{
 					"file": "example.html",
