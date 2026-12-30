@@ -5,6 +5,9 @@ Edit the authored files in [examples/](examples/) and run
 catalog directly. Commit the authored files and generated output together.
 Lint runs `examples:check` to detect stale output.
 
+The example compiler and Pages builder in `scripts/` are shared starter files.
+Propose shared changes in the starter rather than patching these consumer copies.
+
 Read [the demo editing guide](demo/README.md) before changing demos or their tests.
 
 - Shared demo assets and tests come from
