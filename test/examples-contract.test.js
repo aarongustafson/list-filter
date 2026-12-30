@@ -13,8 +13,44 @@ import { join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ESLint } from 'eslint';
 import { getFileInfo } from 'prettier';
+import { buildPages } from '../scripts/build-pages.js';
 
 describe('modular examples', () => {
+	it('keeps README section links usable without generated heading IDs', async () => {
+		const root = await mkdtemp(join(tmpdir(), 'list-filter-links-'));
+		try {
+			const index = JSON.parse(
+				await readFile('examples/index.json', 'utf8'),
+			);
+			for (const file of new Set([
+				'examples',
+				'demo',
+				'package.json',
+				'README.md',
+				'LICENSE',
+				...index.publicFiles,
+			]))
+				await cp(file, join(root, file), { recursive: true });
+			await writeFile(
+				join(root, 'README.md'),
+				'# Guide\n\n[Details](#details)\n\n[Demo](demo/index.html)\n\n## Details\n',
+			);
+			await buildPages({ cwd: root });
+			const template = document.createElement('template');
+			template.innerHTML = await readFile(
+				join(root, '_site/index.html'),
+				'utf8',
+			);
+			const links = [...template.content.querySelectorAll('a')];
+			expect(links.map((link) => link.getAttribute('href'))).toEqual([
+				'https://github.com/aarongustafson/list-filter/blob/main/README.md#details',
+				'demo/index.html',
+			]);
+		} finally {
+			await rm(root, { recursive: true, force: true });
+		}
+	});
+
 	it('excludes staged Pages output from Git and source lint scans', async () => {
 		const root = await mkdtemp(join(tmpdir(), 'list-filter-site-'));
 		try {
